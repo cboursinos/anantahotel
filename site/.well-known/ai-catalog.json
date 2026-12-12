@@ -1,0 +1,21 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Ananta Boutique Retreat Hotel",
+    "identifier": "anantahotel.gr"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:anantahotel.gr:knowledge:llms-txt",
+      "displayName": "Ananta hotel overview (llms.txt)",
+      "type": "text/markdown",
+      "url": "https://anantahotel.gr/llms.txt",
+      "description": "Plain-language summary of Ananta Boutique Retreat Hotel in Nydri, Lefkada: facilities, suites, retreat groups, contact details and page index.",
+      "representativeQueries": [
+        "boutique retreat hotel in Nydri Lefkada",
+        "adults only wellness hotel with yoga and spa in Lefkada",
+        "where to hold a yoga retreat for 16 people in Lefkada"
+      ]
+    }
+  ]
+}

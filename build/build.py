@@ -1,0 +1,380 @@
+"""Generate the static multilingual site into ../site.  Run: python3 build/build.py"""
+import json
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from i18n import S, NAMES  # noqa: E402
+
+OUT = pathlib.Path(__file__).resolve().parent.parent / "site"
+DOMAIN = "https://anantahotel.gr"
+WHATSAPP, EMAIL = "306973391643", "info@anantahotel.gr"
+PATHS = {"home": "", "retreat": "retreat-lefkada/", "accommodation": "accommodation/", "nydri": "nydri/"}
+LANGS = list(S)
+
+# every language must define exactly the same keys
+for code in LANGS:
+    missing, extra = set(S["en"]) - set(S[code]), set(S[code]) - set(S["en"])
+    assert not missing and not extra, (code, missing, extra)
+
+
+def url(lang, page):
+    return ("" if lang == "en" else f"/{lang}") + "/" + PATHS[page]
+
+
+def head(lang, page, title, desc, ogtitle, ld):
+    alts = "\n".join(
+        f'<link rel="alternate" hreflang="{l}" href="{DOMAIN}{url(l, page)}">' for l in LANGS
+    ) + f'\n<link rel="alternate" hreflang="x-default" href="{DOMAIN}{url("en", page)}">'
+    return f"""<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{DOMAIN}{url(lang, page)}">
+{alts}
+<meta name="theme-color" content="#f4ede3">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{ogtitle}">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="{DOMAIN}/img/og.jpg">
+<meta property="og:url" content="{DOMAIN}{url(lang, page)}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+</head>
+<body>
+"""
+
+
+def nav(lang, page, himg, hw, hh, halt, eyebrow, h1, short, extra=""):
+    t = S[lang]
+    cur = lambda k: ' aria-current="page"' if page == k else ""
+    langs = "".join(
+        f'<a href="{url(l, page)}" hreflang="{l}" lang="{l}"{" aria-current=true" if l == lang else ""}>{NAMES[l]}</a>'
+        for l in LANGS
+    )
+    mw = 900 if himg == "hero" else 800
+    return f"""<header class="hero{' short' if short else ''}">
+  <img src="/img/{himg}.webp" srcset="/img/{himg}-m.webp {mw}w, /img/{himg}.webp {hw}w" sizes="100vw" width="{hw}" height="{hh}" alt="{halt}" fetchpriority="high">
+  <nav class="nav"><div class="wrap">
+    <a href="{url(lang, 'home')}" aria-label="Ananta Boutique Retreat Hotel"><img src="/img/logo-light.svg" width="880" height="120" alt="{t['alt_logo']}"></a>
+    <div class="right">
+      <div class="links"><a href="{url(lang, 'retreat')}"{cur('retreat')}>{t['nav_retreat']}</a><a href="{url(lang, 'accommodation')}"{cur('accommodation')}>{t['nav_acc']}</a><a href="{url(lang, 'nydri')}"{cur('nydri')}>{t['nav_nydri']}</a><a href="{url(lang, 'home')}#contact">{t['nav_enquire']}</a></div>
+      <details class="lang"><summary aria-label="{t['aria_lang']}">{lang.upper()}</summary><div>{langs}</div></details>
+      <details class="lang menu"><summary aria-label="{t['aria_pages']}"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" stroke-width="1.5"/></svg></summary><div><a href="{url(lang, 'home')}">{t['foot_home']}</a><a href="{url(lang, 'retreat')}"{cur('retreat')}>{t['nav_retreat']}</a><a href="{url(lang, 'accommodation')}"{cur('accommodation')}>{t['nav_acc']}</a><a href="{url(lang, 'nydri')}"{cur('nydri')}>{t['nav_nydri']}</a></div></details>
+    </div>
+  </div></nav>
+  <div class="wrap hero-copy" id="top">
+    <p class="eyebrow">{eyebrow}</p>
+    <h1>{h1}</h1>{extra}
+  </div>
+</header>
+<main>
+"""
+
+
+def foot(lang):
+    t = S[lang]
+    return f"""</main>
+<footer>
+  <nav aria-label="{t['aria_pages']}"><a href="{url(lang, 'home')}">{t['foot_home']}</a><a href="{url(lang, 'retreat')}">{t['foot_retreat']}</a><a href="{url(lang, 'accommodation')}">{t['nav_acc']}</a><a href="{url(lang, 'nydri')}">{t['nav_nydri']}</a><a href="{url(lang, 'home')}#contact">{t['nav_enquire']}</a></nav>
+  <img src="/img/logo-light.svg" width="880" height="120" alt="Ananta" loading="lazy">
+  <p>{t['foot_line']}</p>
+</footer>
+"""
+
+
+def cta(lang, h2, p):
+    t = S[lang]
+    return f"""<section class="cta"><div class="wrap">
+  <p class="eyebrow">{t['cta_eyebrow']}</p>
+  <h2>{h2}</h2>
+  <p>{p}</p>
+  <a class="btn solid" href="{url(lang, 'home')}#contact">{t['cta_btn']}</a>
+</div></section>
+"""
+
+
+def room(img, w, h, m, alt, name, g, txt):
+    return f"""    <article>
+      <img src="/img/{img}.webp" srcset="/img/{img}-m.webp {m}w, /img/{img}.webp {w}w" sizes="(min-width:700px) 540px, 100vw" width="{w}" height="{h}" alt="{alt}" loading="lazy" decoding="async">
+      <h3>{name}</h3>
+      <p class="eyebrow">{g}</p>
+      <p>{txt}</p>
+    </article>
+"""
+
+
+def home(lang):
+    t = S[lang]
+    ld = {"@context": "https://schema.org", "@type": "Hotel", "name": "Ananta Boutique Retreat Hotel",
+          "description": t["h_ld"], "url": f"{DOMAIN}{url(lang, 'home')}", "image": f"{DOMAIN}/img/og.jpg",
+          "numberOfRooms": 7, "inLanguage": lang,
+          "address": {"@type": "PostalAddress", "addressLocality": "Nydri", "addressRegion": "Lefkada", "addressCountry": "GR"},
+          "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": n, "value": True}
+                             for n in ("Swimming pool", "Jacuzzi", "Yoga", "Spa", "Massage", "Breakfast", "Bar", "Cafe")]}
+    h = head(lang, "home", t["h_title"], t["h_desc"], t["h_ogtitle"], ld)
+    h += nav(lang, "home", "hero", 1920, 1440, t["hero_alt"], t["hero_eyebrow"], t["hero_h1"], False,
+             f'\n    <p>{t["hero_p"]}</p>\n    <a class="btn" href="#contact">{t["hero_cta"]}</a>')
+    exp = "".join(f"    <article><h3>{t['ex_' + k + '_h']}</h3><p>{t['ex_' + k + '_p']}</p></article>\n"
+                  for k in ("yoga", "bf", "pool", "jac", "sleep", "spa", "bar", "piano", "view"))
+    guests = "".join(f'<option{" selected" if n == 2 else ""}>{n}</option>' for n in range(1, 9))
+    rooms = (room('lounge', 1320, 790, 660, t['su1_alt'], t['su1_name'], t['su1_g'], t['su1_p'])
+             + room('s2', 1000, 750, 600, t['su2_alt'], t['su2_name'], t['su2_g'], t['su2_p'])
+             + room('s5', 1000, 750, 600, t['su3_alt'], t['su3_name'], t['su3_g'], t['su3_p'])
+             + room('s4', 1000, 750, 600, t['su4_alt'], t['su4_name'], t['su4_g'], t['su4_p']))
+    h += f"""<section class="intro" id="about"><div class="wrap">
+  <p class="eyebrow">{t['ab_eyebrow']}</p>
+  <h2>{t['ab_h2']}</h2>
+  <p>{t['ab_p1']}</p>
+  <p>{t['ab_p2']}</p>
+  <p class="tag">{t['ab_tag']}</p>
+</div></section>
+
+<section class="exp" id="experience"><div class="wrap">
+  <p class="eyebrow">{t['ex_eyebrow']}</p>
+  <h2>{t['ex_h2']}</h2>
+  <div class="grid5">
+{exp}  </div>
+</div></section>
+
+<section id="pool"><div class="wrap split">
+  <img src="/img/pool.webp" srcset="/img/pool-m.webp 700w, /img/pool.webp 1400w" sizes="(min-width:860px) 52vw, 100vw" width="1400" height="1050" alt="{t['pool_alt']}" loading="lazy" decoding="async">
+  <div>
+    <p class="eyebrow">{t['pool_eyebrow']}</p>
+    <h2>{t['pool_h2']}</h2>
+    <p>{t['pool_p']}</p>
+  </div>
+</div></section>
+
+<section id="suites" class="suites"><div class="wrap">
+  <div class="head">
+    <p class="eyebrow">{t['su_eyebrow']}</p>
+    <h2>{t['su_h2']}</h2>
+    <p>{t['su_p']}</p>
+  </div>
+  <div class="rooms">
+{rooms}  </div>
+  <p class="note">{t['su_note']}</p>
+  <p class="more"><a href="{url(lang, 'accommodation')}">{t['acc_more']}</a></p>
+</div></section>
+
+<section class="exp" id="location"><div class="wrap split rev">
+  <img src="/img/nydri-bay.webp" srcset="/img/nydri-bay-m.webp 600w, /img/nydri-bay.webp 1200w" sizes="(min-width:860px) 52vw, 100vw" width="1200" height="800" alt="{t['loc_alt']}" loading="lazy" decoding="async">
+  <div>
+    <p class="eyebrow">{t['loc_eyebrow']}</p>
+    <h2>{t['loc_h2']}</h2>
+    <p>{t['loc_p']}</p>
+    <p><a href="{url(lang, 'nydri')}">{t['loc_link']}</a></p>
+    <p class="credits">{t['cr_photo']} <a href="https://commons.wikimedia.org/wiki/File:2018_in_Lefkada,_Nidri_Bay.jpg" rel="noopener">Thomas Dahlstrøm Nielsen</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>, {t['cr_resized']}.</p>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap split">
+  <div>
+    <p class="eyebrow">{t['ct_eyebrow']}</p>
+    <h2>{t['ct_h2']}</h2>
+    <p>{t['ct_p']}</p>
+    <a class="btn" id="wa-direct" href="https://wa.me/{WHATSAPP}" rel="noopener">{t['ct_wa']}</a>
+  </div>
+  <form id="f" novalidate>
+    <label>{t['f_name']}<input name="name" autocomplete="name" required></label>
+    <label>{t['f_email']}<input name="email" type="email" autocomplete="email" required></label>
+    <div class="row">
+      <label>{t['f_arrival']}<input name="arrival" type="date"></label>
+      <label>{t['f_departure']}<input name="departure" type="date"></label>
+    </div>
+    <label>{t['f_guests']}<select name="guests">{guests}</select></label>
+    <label>{t['f_msg']}<textarea name="message"></textarea></label>
+    <div class="actions">
+      <button class="btn solid" type="submit">{t['f_send_mail']}</button>
+      <button class="btn" type="button" id="wa-send">{t['f_send_wa']}</button>
+    </div>
+    <p id="status" role="status"></p>
+  </form>
+</div></section>
+"""
+    h += foot(lang)
+    h += f"""<script>
+const WHATSAPP = "{WHATSAPP}", EMAIL = "{EMAIL}", HELLO = {json.dumps(t['msg_hello'], ensure_ascii=False)}, SENT = {json.dumps(t['f_status'], ensure_ascii=False)};
+const f = document.getElementById("f"), st = document.getElementById("status");
+f.arrival.min = f.departure.min = new Date().toISOString().slice(0, 10);
+// The message goes to the hotel, so field labels stay in English; only the greeting is localised.
+const text = () => {{
+  const d = Object.fromEntries(new FormData(f));
+  return `${{HELLO}}\\nName: ${{d.name}}\\nEmail: ${{d.email}}\\nDates: ${{d.arrival || "?"}} to ${{d.departure || "?"}}\\nGuests: ${{d.guests}}\\n${{d.message}}`.trim();
+}};
+const wa = (t) => `https://wa.me/${{WHATSAPP}}?text=${{encodeURIComponent(t)}}`;
+document.getElementById("wa-direct").href = wa(HELLO);
+f.addEventListener("submit", (e) => {{
+  e.preventDefault();
+  if (!f.reportValidity()) return;
+  location.href = `mailto:${{EMAIL}}?subject=${{encodeURIComponent("2027 enquiry from " + f.elements.name.value)}}&body=${{encodeURIComponent(text())}}`;
+  st.textContent = SENT + " " + EMAIL + ".";
+}});
+document.getElementById("wa-send").onclick = () => {{
+  if (!f.elements.name.reportValidity()) return;
+  window.open(wa(text()), "_blank", "noopener");
+}};
+</script>
+</body>
+</html>
+"""
+    return h
+
+
+def nydri(lang):
+    t = S[lang]
+    ld = {"@context": "https://schema.org", "@type": "WebPage", "name": t["ny_h1"], "inLanguage": lang,
+          "url": f"{DOMAIN}{url(lang, 'nydri')}",
+          "about": {"@type": "Place", "name": "Nydri", "address": {"@type": "PostalAddress", "addressLocality": "Nydri", "addressRegion": "Lefkada", "addressCountry": "GR"}},
+          "isPartOf": {"@type": "WebSite", "url": f"{DOMAIN}/"}}
+    h = head(lang, "nydri", t["ny_title"], t["ny_desc"], t["ny_title"], ld)
+    h += nav(lang, "nydri", "nydri-hero", 1600, 1067, t["ny_hero_alt"], t["ny_eyebrow"], t["ny_h1"], True)
+    todo = "".join(f"    <article><h3>{t[f'ny_t{i}_h']}</h3><p>{t[f'ny_t{i}_p']}</p></article>\n" for i in range(1, 5))
+
+    def card(img, w, hh, alt):
+        return f'    <img src="/img/{img}.webp" srcset="/img/{img}-m.webp 600w, /img/{img}.webp {w}w" sizes="(min-width:700px) 360px, 100vw" width="{w}" height="{hh}" alt="{alt}" loading="lazy" decoding="async">\n'
+
+    cards = card('waterfront', 1000, 667, t['ny_wf_alt']) + card('taverna', 1000, 627, t['ny_tv_alt']) + card('falls', 1000, 750, t['ny_fa_alt'])
+    h += f"""<section><div class="wrap split">
+  <div class="prose">
+    <p class="eyebrow">{t['ny_v_eyebrow']}</p>
+    <h2>{t['ny_v_h2']}</h2>
+    <p>{t['ny_v_p1']}</p>
+    <p>{t['ny_v_p2']}</p>
+  </div>
+  <img src="/img/nydri-bay.webp" srcset="/img/nydri-bay-m.webp 600w, /img/nydri-bay.webp 1200w" sizes="(min-width:860px) 48vw, 100vw" width="1200" height="800" alt="{t['ny_bay_alt']}" loading="lazy" decoding="async">
+</div></section>
+
+<section class="exp"><div class="wrap">
+  <p class="eyebrow">{t['ny_t_eyebrow']}</p>
+  <h2>{t['ny_t_h2']}</h2>
+  <div class="grid5">
+{todo}  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="cards">
+{cards}  </div>
+  <p class="credits">{t['ny_cr']}: Thomas Dahlstrøm Nielsen (<a href="https://commons.wikimedia.org/wiki/File:2018_in_Lefkada,_Nidri_Bay,_b.jpg" rel="noopener">1</a>, <a href="https://commons.wikimedia.org/wiki/File:2018_in_Lefkada,_Nidri_Bay.jpg" rel="noopener">2</a>), <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>; Paul Lakin (<a href="https://commons.wikimedia.org/wiki/File:Nydri,_Lefkada_IMG_5055.jpg_-_panoramio.jpg" rel="noopener">1</a>, <a href="https://commons.wikimedia.org/wiki/File:Nydri,_Lefkada_IMG_5214.jpg_-_panoramio.jpg" rel="noopener">2</a>), <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener">CC BY 3.0</a>; Alf van Beem (<a href="https://commons.wikimedia.org/wiki/File:Waterfalls_of_Nydri_in_Lefkada,_pic1.JPG" rel="noopener">Wikimedia Commons</a>), <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0</a>. {t['ny_cr_end']}</p>
+</div></section>
+"""
+    h += cta(lang, t["ny_cta_h2"], t["ny_cta_p"]) + foot(lang) + "</body>\n</html>\n"
+    return h
+
+
+def retreat(lang):
+    t = S[lang]
+    ld = {"@context": "https://schema.org", "@type": "WebPage", "name": t["rt_h1"], "inLanguage": lang,
+          "url": f"{DOMAIN}{url(lang, 'retreat')}",
+          "about": {"@type": "Hotel", "name": "Ananta Boutique Retreat Hotel", "url": f"{DOMAIN}{url(lang, 'home')}",
+                    "address": {"@type": "PostalAddress", "addressLocality": "Nydri", "addressRegion": "Lefkada", "addressCountry": "GR"}},
+          "isPartOf": {"@type": "WebSite", "url": f"{DOMAIN}/"}}
+    h = head(lang, "retreat", t["rt_title"], t["rt_desc"], t["rt_title"], ld)
+    h += nav(lang, "retreat", "hero", 1920, 1440, t["rt_hero_alt"], t["rt_eyebrow"], t["rt_h1"], True)
+    items = [(t["ex_yoga_h"], t["ex_yoga_p"]), (t["ex_spa_h"], t["ex_spa_p"]), (t["rt_pool_h"], t["rt_pool_p"]),
+             (t["ex_bf_h"], t["rt_bf_p"]), (t["rt_su_h"], t["rt_su_p"])]
+    grid = "".join(f"    <article><h3>{a}</h3><p>{b}</p></article>\n" for a, b in items)
+    h += f"""<section><div class="wrap split">
+  <div class="prose">
+    <p class="eyebrow">{t['rt_i_eyebrow']}</p>
+    <h2>{t['rt_i_h2']}</h2>
+    <p>{t['rt_i_p1']}</p>
+    <p>{t['rt_i_p2']}</p>
+  </div>
+  <img src="/img/pool.webp" srcset="/img/pool-m.webp 700w, /img/pool.webp 1400w" sizes="(min-width:860px) 48vw, 100vw" width="1400" height="1050" alt="{t['rt_pool_alt']}" loading="lazy" decoding="async">
+</div></section>
+
+<section class="exp"><div class="wrap">
+  <p class="eyebrow">{t['rt_w_eyebrow']}</p>
+  <h2>{t['rt_w_h2']}</h2>
+  <div class="grid5">
+{grid}  </div>
+</div></section>
+
+<section><div class="wrap split rev">
+  <img src="/img/s1.webp" srcset="/img/s1-m.webp 700w, /img/s1.webp 1400w" sizes="(min-width:860px) 48vw, 100vw" width="1400" height="791" alt="{t['rt_s1_alt']}" loading="lazy" decoding="async">
+  <div class="prose">
+    <p class="eyebrow">{t['rt_where_eyebrow']}</p>
+    <h2>{t['rt_where_h2']}</h2>
+    <p>{t['rt_where_a']} <a href="{url(lang, 'nydri')}">{t['rt_where_link']}</a>{t['rt_where_b']}</p>
+    <p>{t['rt_adults']}</p>
+    <p>{t['rt_groups']}</p>
+  </div>
+</div></section>
+"""
+    h += cta(lang, t["rt_cta_h2"], t["rt_cta_p"]) + foot(lang) + "</body>\n</html>\n"
+    return h
+
+
+def accommodation(lang):
+    t = S[lang]
+    ld = {"@context": "https://schema.org", "@type": "WebPage", "name": t["acc_h1"], "inLanguage": lang,
+          "url": f"{DOMAIN}{url(lang, 'accommodation')}",
+          "about": {"@type": "Hotel", "name": "Ananta Boutique Retreat Hotel", "url": f"{DOMAIN}{url(lang, 'home')}", "numberOfRooms": 7,
+                    "address": {"@type": "PostalAddress", "addressLocality": "Nydri", "addressRegion": "Lefkada", "addressCountry": "GR"}},
+          "isPartOf": {"@type": "WebSite", "url": f"{DOMAIN}/"}}
+    h = head(lang, "accommodation", t["acc_title"], t["acc_desc"], t["acc_title"], ld)
+    h += nav(lang, "accommodation", "hero", 1920, 1440, t["hero_alt"], t["acc_eyebrow"], t["acc_h1"], True)
+    rooms = (room('lounge', 1320, 790, 660, t['su1_alt'], t['su1_name'], t['su1_g'], t['su1_p'])
+             + room('s2', 1000, 751, 600, t['su2_alt'], t['su2_name'], t['su2_g'], t['su2_p'])
+             + room('s5', 1000, 751, 600, t['su3_alt'], t['su3_name'], t['su3_g'], t['su3_p'])
+             + room('s4', 1000, 751, 600, t['su4_alt'], t['su4_name'], t['su4_g'], t['su4_p']))
+    # (file, width, height, mobile width, alt)
+    gallery = "".join(
+        f'    <img src="/img/{f}.webp" srcset="/img/{f}-m.webp {m}w, /img/{f}.webp {w}w" sizes="(min-width:860px) 33vw, 50vw" width="{w}" height="{hh}" alt="{alt}" loading="lazy" decoding="async">\n'
+        for f, w, hh, m, alt in (
+            ("s1", 1400, 791, 700, t["acc_g1_alt"]), ("lounge", 1320, 790, 660, t["su1_alt"]),
+            ("s2", 1000, 751, 600, t["su2_alt"]), ("s3", 1000, 752, 600, t["acc_g3_alt"]),
+            ("s5", 1000, 751, 600, t["su3_alt"]), ("s4", 1000, 751, 600, t["su4_alt"])))
+    h += f"""<section class="intro"><div class="wrap">
+  <p class="eyebrow">{t['acc_list_eyebrow']}</p>
+  <h2>{t['acc_list_h2']}</h2>
+  <p>{t['acc_p']}</p>
+</div></section>
+
+<section class="suites"><div class="wrap">
+  <div class="rooms">
+{rooms}  </div>
+  <p class="note">{t['su_note']}</p>
+</div></section>
+
+<section class="intro" id="coco-mat"><div class="wrap">
+  <p class="eyebrow">COCO-MAT</p>
+  <h2>{t['ex_sleep_h']}</h2>
+  <p>{t['ex_sleep_p']}</p>
+</div></section>
+
+<section class="exp"><div class="wrap">
+  <p class="eyebrow">{t['acc_g_eyebrow']}</p>
+  <h2>{t['acc_g_h2']}</h2>
+  <div class="gallery">
+{gallery}  </div>
+</div></section>
+"""
+    h += cta(lang, t["ct_h2"], t["ct_p"]) + foot(lang) + "</body>\n</html>\n"
+    return h
+
+
+def main():
+    count = 0
+    for lang in LANGS:
+        for page, fn in (("home", home), ("retreat", retreat), ("accommodation", accommodation), ("nydri", nydri)):
+            d = OUT / url(lang, page).strip("/")
+            d.mkdir(parents=True, exist_ok=True)
+            (d / "index.html").write_text(fn(lang), encoding="utf-8")
+            count += 1
+    urls = "".join(f"<url><loc>{DOMAIN}{url(l, p)}</loc></url>" for p in PATHS for l in LANGS)
+    (OUT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls + "</urlset>\n")
+    print(f"wrote {count} pages")
+
+
+main()
