@@ -11,6 +11,10 @@ DOMAIN = "https://anantahotel.gr"
 WHATSAPP, EMAIL = "306973391643", "info@anantahotel.gr"
 PATHS = {"home": "", "retreat": "retreat-lefkada/", "accommodation": "accommodation/", "nydri": "nydri/"}
 LANGS = list(S)
+def _preload(files):
+    return "\n".join(f'<link rel="preload" href="/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>' for f in files)
+# Greek pages use a different font pair (see style.css), so preload that pair instead
+PRELOAD = {l: _preload(("noto-serif-display-greek", "noto-serif-display") if l == "el" else ("cormorant", "jost")) for l in S}
 CSS = (OUT / "style.css").read_text(encoding="utf-8").strip()
 
 # every language must define exactly the same keys
@@ -44,8 +48,7 @@ def head(lang, page, title, desc, ogtitle, ld):
 <meta property="og:url" content="{DOMAIN}{url(lang, page)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+{PRELOAD[lang]}
 <style>{CSS}</style>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}dataLayer.push({{"gtm.start":Date.now(),event:"gtm.js"}});gtag("js",new Date());</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NLP7XT79"></script>
@@ -67,7 +70,7 @@ def nav(lang, page, himg, hw, hh, halt, eyebrow, h1, short, extra=""):
     return f"""<header class="hero{' short' if short else ''}{' zoom' if page == 'home' else ''}">
   <img src="/img/{himg}.webp" srcset="/img/{himg}-m.webp {mw}w, {mid}/img/{himg}.webp {hw}w" sizes="100vw" width="{hw}" height="{hh}" alt="{halt}" fetchpriority="high">
   <nav class="nav"><div class="wrap">
-    <a href="{url(lang, 'home')}" aria-label="Ananta Boutique Retreat Hotel"><img src="/img/logo-light.svg" width="880" height="120" alt="{t['alt_logo']}"></a>
+    <a href="{url(lang, 'home')}" aria-label="Ananta Boutique Retreat Hotel"><img src="/img/logo-light.svg" width="920" height="116" alt="{t['alt_logo']}"></a>
     <div class="right">
       <div class="links"><a href="{url(lang, 'retreat')}"{cur('retreat')}>{t['nav_retreat']}</a><a href="{url(lang, 'accommodation')}"{cur('accommodation')}>{t['nav_acc']}</a><a href="{url(lang, 'nydri')}"{cur('nydri')}>{t['nav_nydri']}</a><a href="{url(lang, 'home')}#contact">{t['nav_enquire']}</a></div>
       <details class="lang"><summary aria-label="{t['aria_lang']}">{lang.upper()}</summary><div>{langs}</div></details>
@@ -88,8 +91,9 @@ def foot(lang):
     return f"""</main>
 <footer>
   <nav aria-label="{t['aria_pages']}"><a href="{url(lang, 'home')}">{t['foot_home']}</a><a href="{url(lang, 'retreat')}">{t['foot_retreat']}</a><a href="{url(lang, 'accommodation')}">{t['nav_acc']}</a><a href="{url(lang, 'nydri')}">{t['nav_nydri']}</a><a href="{url(lang, 'home')}#contact">{t['nav_enquire']}</a></nav>
-  <img src="/img/logo-light.svg" width="880" height="120" alt="Ananta" loading="lazy">
+  <img src="/img/logo-full-light.svg" width="1400" height="520" alt="{t['alt_logo']}" loading="lazy">
   <p>{t['foot_line']}</p>
+  <p class="credit">{t['foot_credit']} <a href="https://infinityweb.gr" rel="noopener">infinityweb.gr</a></p>
 </footer>
 """
 

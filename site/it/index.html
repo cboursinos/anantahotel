@@ -25,10 +25,12 @@
 <link rel="preload" href="/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:Cormorant;src:url(/fonts/cormorant.woff2) format("woff2");font-weight:300 400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Cormorant;src:url(/fonts/cormorant-ext.woff2) format("woff2");font-weight:300 400;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:Cormorant;src:url(/fonts/garamond-greek.woff2) format("woff2");font-weight:300 400;font-display:swap;unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
 @font-face{font-family:Jost;src:url(/fonts/jost.woff2) format("woff2");font-weight:300 400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Jost;src:url(/fonts/jost-ext.woff2) format("woff2");font-weight:300 400;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:Jost;src:url(/fonts/didact-greek.woff2) format("woff2");font-weight:300 400;font-display:swap;unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:"Noto Serif Display";src:url(/fonts/noto-serif-display.woff2) format("woff2");font-weight:300 400;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Noto Serif Display";src:url(/fonts/noto-serif-display-greek.woff2) format("woff2");font-weight:300 400;font-display:swap;unicode-range:U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF}
+@font-face{font-family:"Manrope";src:url(/fonts/manrope.woff2) format("woff2");font-weight:300 400;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Manrope";src:url(/fonts/manrope-greek.woff2) format("woff2");font-weight:300 400;font-display:swap;unicode-range:U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF}
 :root{--cream:#f4ede3;--sand:#e8dcc9;--ink:#3e352c;--tan:#74502e;--serif:Cormorant,"Cormorant Garamond",Georgia,serif;--sans:Jost,"Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
@@ -58,9 +60,9 @@ section{padding:clamp(4rem,10vw,8rem) 0}
 .nav .links a{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;padding-bottom:.2rem;border-bottom:1px solid transparent}
 .nav .links a:hover,.nav .links a[aria-current]{border-color:rgba(255,255,255,.7)}
 .hero-copy{padding:0 0 clamp(3rem,8vw,6rem)}
-.hero h1{font-size:clamp(2.4rem,6vw,4.6rem);max-width:20ch}
+.hero h1{font-size:clamp(2.4rem,6vw,4.6rem);max-width:20ch;text-wrap:balance}
 .hero p{max-width:34rem;margin:1.2rem 0 2rem;font-size:1.125rem}
-.hero .eyebrow{color:#fff;margin:0 0 1rem}
+.hero .eyebrow{color:#fff;margin:0 0 1rem;max-width:none}
 .hero .btn:hover{background:#fff;color:var(--ink);border-color:#fff}
 
 /* intro */
@@ -103,7 +105,7 @@ textarea{min-height:7rem;resize:vertical}
 .contact .btn.solid:hover{background:#d6b48c;border-color:#d6b48c}
 #status{font-size:.85rem;margin:0}
 footer{background:var(--ink);color:#bfb3a2;padding:2.5rem 0;font-size:.8rem;text-align:center;border-top:1px solid #54483b}
-footer img{width:150px;margin:0 auto 1rem}
+footer img{width:min(300px,70vw);height:auto;margin:0 auto 1.2rem}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 /* inner pages */
@@ -150,7 +152,15 @@ footer nav a:hover{color:#fff}
 .hero.zoom{overflow:hidden}
 .hero.zoom>img{animation:drift 28s ease-in-out infinite alternate;transform-origin:60% 55%;will-change:transform}
 @keyframes drift{from{transform:scale(1)}to{transform:scale(1.12) translate3d(-1.5%,-1%,0)}}
-@media(prefers-reduced-motion:reduce){.hero.zoom>img{animation:none;will-change:auto}}</style>
+@media(prefers-reduced-motion:reduce){.hero.zoom>img{animation:none;will-change:auto}}
+/* small screens: stack the date fields, let the footer menu wrap, never let fields exceed their column */
+input,select,textarea{min-width:0;max-width:100%}
+footer nav{flex-wrap:wrap;gap:.7rem 1.4rem;padding:0 1rem}
+@media(max-width:560px){.row{grid-template-columns:1fr}footer nav{flex-direction:column;align-items:center;gap:.9rem}}
+/* Greek pages: Cormorant and Jost have no Greek, so use one family per role that covers Greek and Latin together */
+html[lang=el]{--serif:"Noto Serif Display",Georgia,serif;--sans:Manrope,"Helvetica Neue",Arial,sans-serif}
+footer .credit{margin-top:.8rem;font-size:.72rem;letter-spacing:.08em;opacity:.8}
+footer .credit a{text-underline-offset:2px}</style>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});gtag("js",new Date());</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NLP7XT79"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Hotel", "name": "Ananta Boutique Retreat Hotel", "description": "Ananta, boutique retreat hotel sopra Nydri, a Lefkada: piscina e idromassaggio, yoga, spa, colazione e vista mare. Solo adulti (14+). Apertura 2027.", "url": "https://anantahotel.gr/it/", "image": "https://anantahotel.gr/img/og.jpg", "numberOfRooms": 7, "inLanguage": "it", "address": {"@type": "PostalAddress", "addressLocality": "Nydri", "addressRegion": "Lefkada", "addressCountry": "GR"}, "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Swimming pool", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Jacuzzi", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Yoga", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Spa", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Massage", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Breakfast", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Bar", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Cafe", "value": true}]}</script>
@@ -159,7 +169,7 @@ footer nav a:hover{color:#fff}
 <header class="hero zoom">
   <img src="/img/hero.webp" srcset="/img/hero-m.webp 900w, /img/hero-s.webp 1300w, /img/hero.webp 1920w" sizes="100vw" width="1920" height="1440" alt="Terrazza con piscina e lettini di Ananta, con vista mare sopra Nydri, Lefkada" fetchpriority="high">
   <nav class="nav"><div class="wrap">
-    <a href="/it/" aria-label="Ananta Boutique Retreat Hotel"><img src="/img/logo-light.svg" width="880" height="120" alt="Ananta Boutique Retreat Hotel, Nydri Lefkada"></a>
+    <a href="/it/" aria-label="Ananta Boutique Retreat Hotel"><img src="/img/logo-light.svg" width="920" height="116" alt="Ananta Boutique Retreat Hotel, Nydri Lefkada"></a>
     <div class="right">
       <div class="links"><a href="/it/retreat-lefkada/">Retreat</a><a href="/it/accommodation/">Alloggi</a><a href="/it/nydri/">Nydri</a><a href="/it/#contact">Contatti</a></div>
       <details class="lang"><summary aria-label="Lingua">IT</summary><div><a href="/" hreflang="en" lang="en">English</a><a href="/el/" hreflang="el" lang="el">Ελληνικά</a><a href="/it/" hreflang="it" lang="it" aria-current=true>Italiano</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/nl/" hreflang="nl" lang="nl">Nederlands</a><a href="/ro/" hreflang="ro" lang="ro">Română</a></div></details>
@@ -167,9 +177,9 @@ footer nav a:hover{color:#fff}
     </div>
   </div></nav>
   <div class="wrap hero-copy" id="top">
-    <p class="eyebrow">Quiete sopra lo Ionio · Apertura 2027</p>
-    <h1>Boutique retreat hotel a Nydri, Lefkada</h1>
-    <p>Un boutique wellness retreat a pochi passi sopra Nydri. Piscina e idromassaggio, yoga, spa e colazione, con viste che si aprono sul mare.</p>
+    <p class="eyebrow">Nydri, Lefkada · Apertura 2027</p>
+    <h1>Il vostro retreat sereno a Lefkada</h1>
+    <p>Un boutique hotel a pochi passi sopra Nydri. Piscina e idromassaggio, yoga, spa e colazione, con viste che si aprono sul mare.</p>
     <a class="btn" href="#contact">Richiedi informazioni per il 2027</a>
   </div>
 </header>
@@ -280,8 +290,9 @@ footer nav a:hover{color:#fff}
 </main>
 <footer>
   <nav aria-label="Pagine"><a href="/it/">Home</a><a href="/it/retreat-lefkada/">Retreat a Lefkada</a><a href="/it/accommodation/">Alloggi</a><a href="/it/nydri/">Nydri</a><a href="/it/#contact">Contatti</a></nav>
-  <img src="/img/logo-light.svg" width="880" height="120" alt="Ananta" loading="lazy">
+  <img src="/img/logo-full-light.svg" width="1400" height="520" alt="Ananta Boutique Retreat Hotel, Nydri Lefkada" loading="lazy">
   <p>Boutique Retreat Hotel · Nydri, Lefkada, Grecia · Solo adulti (14+) · Apertura stagione 2027</p>
+  <p class="credit">Creato da <a href="https://infinityweb.gr" rel="noopener">infinityweb.gr</a></p>
 </footer>
 <script>
 const WHATSAPP = "306973391643", EMAIL = "info@anantahotel.gr", HELLO = "Buongiorno Ananta, vorrei informazioni per il 2027.", SENT = "Si sta aprendo la vostra app di posta. Se non succede nulla, scrivete a";
