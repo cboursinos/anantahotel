@@ -4,7 +4,7 @@
 @font-face{font-family:Jost;src:url(/fonts/jost.woff2) format("woff2");font-weight:300 400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Jost;src:url(/fonts/jost-ext.woff2) format("woff2");font-weight:300 400;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:Jost;src:url(/fonts/didact-greek.woff2) format("woff2");font-weight:300 400;font-display:swap;unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
-:root{--cream:#f4ede3;--sand:#e8dcc9;--ink:#3e352c;--tan:#8a6440;--serif:Cormorant,"Cormorant Garamond",Georgia,serif;--sans:Jost,"Helvetica Neue",Arial,sans-serif}
+:root{--cream:#f4ede3;--sand:#e8dcc9;--ink:#3e352c;--tan:#74502e;--serif:Cormorant,"Cormorant Garamond",Georgia,serif;--sans:Jost,"Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 body{background:var(--cream);color:var(--ink);font:300 1.0625rem/1.75 var(--sans)}
@@ -17,7 +17,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.1}
 h2{font-size:clamp(2.2rem,5vw,3.4rem);margin:.6rem 0 1.4rem}
 h3{font-size:1.65rem;font-weight:400}
 section{padding:clamp(4rem,10vw,8rem) 0}
-.btn{display:inline-block;padding:.95rem 2rem;border:1px solid currentColor;background:none;font:400 .75rem/1 var(--sans);letter-spacing:.25em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .25s,color .25s}
+.btn{color:inherit;display:inline-block;padding:.95rem 2rem;border:1px solid currentColor;background:none;font:400 .75rem/1 var(--sans);letter-spacing:.25em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .25s,color .25s}
 .btn:hover{background:var(--ink);color:var(--cream);border-color:var(--ink)}
 .btn.solid{background:var(--ink);color:var(--cream);border-color:var(--ink)}
 .btn.solid:hover{background:var(--tan);border-color:var(--tan)}
@@ -106,7 +106,7 @@ footer nav a:hover{color:#fff}
 .lang summary{cursor:pointer;list-style:none;padding-bottom:.2rem}
 .lang summary::-webkit-details-marker{display:none}
 .lang[open] summary{border-bottom:1px solid rgba(255,255,255,.7)}
-.lang div{position:absolute;right:0;top:2rem;display:grid;background:var(--cream);color:var(--ink);min-width:9.5rem;padding:.5rem 0;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:5;letter-spacing:.08em;text-transform:none;font-size:.9rem}
+.lang div{font-family:system-ui,-apple-system,Arial,sans-serif;position:absolute;right:0;top:2rem;display:grid;background:var(--cream);color:var(--ink);min-width:9.5rem;padding:.5rem 0;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:5;letter-spacing:.08em;text-transform:none;font-size:.9rem}
 .lang a{display:block;padding:.45rem 1rem;text-decoration:none;border:0!important}
 .lang a:hover,.lang a[aria-current]{background:var(--sand)}
 .nav .links a{white-space:nowrap}

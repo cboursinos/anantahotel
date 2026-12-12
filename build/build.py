@@ -11,6 +11,7 @@ DOMAIN = "https://anantahotel.gr"
 WHATSAPP, EMAIL = "306973391643", "info@anantahotel.gr"
 PATHS = {"home": "", "retreat": "retreat-lefkada/", "accommodation": "accommodation/", "nydri": "nydri/"}
 LANGS = list(S)
+CSS = (OUT / "style.css").read_text(encoding="utf-8").strip()
 
 # every language must define exactly the same keys
 for code in LANGS:
@@ -45,7 +46,9 @@ def head(lang, page, title, desc, ogtitle, ld):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css">
+<style>{CSS}</style>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}dataLayer.push({{"gtm.start":Date.now(),event:"gtm.js"}});gtag("js",new Date());</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NLP7XT79"></script>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -60,8 +63,9 @@ def nav(lang, page, himg, hw, hh, halt, eyebrow, h1, short, extra=""):
         for l in LANGS
     )
     mw = 900 if himg == "hero" else 800
+    mid = f"/img/hero-s.webp 1300w, " if himg == "hero" else ""
     return f"""<header class="hero{' short' if short else ''}">
-  <img src="/img/{himg}.webp" srcset="/img/{himg}-m.webp {mw}w, /img/{himg}.webp {hw}w" sizes="100vw" width="{hw}" height="{hh}" alt="{halt}" fetchpriority="high">
+  <img src="/img/{himg}.webp" srcset="/img/{himg}-m.webp {mw}w, {mid}/img/{himg}.webp {hw}w" sizes="100vw" width="{hw}" height="{hh}" alt="{halt}" fetchpriority="high">
   <nav class="nav"><div class="wrap">
     <a href="{url(lang, 'home')}" aria-label="Ananta Boutique Retreat Hotel"><img src="/img/logo-light.svg" width="880" height="120" alt="{t['alt_logo']}"></a>
     <div class="right">
@@ -145,7 +149,7 @@ def home(lang):
 </div></section>
 
 <section id="pool"><div class="wrap split">
-  <img src="/img/pool.webp" srcset="/img/pool-m.webp 700w, /img/pool.webp 1400w" sizes="(min-width:860px) 52vw, 100vw" width="1400" height="1050" alt="{t['pool_alt']}" loading="lazy" decoding="async">
+  <img src="/img/pool.webp" srcset="/img/pool-m.webp 700w, /img/pool-s.webp 1000w, /img/pool.webp 1400w" sizes="(min-width:860px) 52vw, 100vw" width="1400" height="1050" alt="{t['pool_alt']}" loading="lazy" decoding="async">
   <div>
     <p class="eyebrow">{t['pool_eyebrow']}</p>
     <h2>{t['pool_h2']}</h2>
@@ -212,14 +216,19 @@ const text = () => {{
 }};
 const wa = (t) => `https://wa.me/${{WHATSAPP}}?text=${{encodeURIComponent(t)}}`;
 document.getElementById("wa-direct").href = wa(HELLO);
+// GTM events. No personal data (name, email, message) is ever sent to the dataLayer.
+const track = (event, extra) => window.dataLayer.push({{ event, page_language: document.documentElement.lang, ...extra }});
+document.getElementById("wa-direct").addEventListener("click", () => track("whatsapp_click", {{ link_location: "contact_direct" }}));
 f.addEventListener("submit", (e) => {{
   e.preventDefault();
   if (!f.reportValidity()) return;
+  track("enquiry_form_submit", {{ form_id: "enquiry", method: "email" }});
   location.href = `mailto:${{EMAIL}}?subject=${{encodeURIComponent("2027 enquiry from " + f.elements.name.value)}}&body=${{encodeURIComponent(text())}}`;
   st.textContent = SENT + " " + EMAIL + ".";
 }});
 document.getElementById("wa-send").onclick = () => {{
   if (!f.elements.name.reportValidity()) return;
+  track("whatsapp_click", {{ link_location: "contact_form" }});
   window.open(wa(text()), "_blank", "noopener");
 }};
 </script>
@@ -289,7 +298,7 @@ def retreat(lang):
     <p>{t['rt_i_p1']}</p>
     <p>{t['rt_i_p2']}</p>
   </div>
-  <img src="/img/pool.webp" srcset="/img/pool-m.webp 700w, /img/pool.webp 1400w" sizes="(min-width:860px) 48vw, 100vw" width="1400" height="1050" alt="{t['rt_pool_alt']}" loading="lazy" decoding="async">
+  <img src="/img/pool.webp" srcset="/img/pool-m.webp 700w, /img/pool-s.webp 1000w, /img/pool.webp 1400w" sizes="(min-width:860px) 48vw, 100vw" width="1400" height="1050" alt="{t['rt_pool_alt']}" loading="lazy" decoding="async">
 </div></section>
 
 <section class="exp"><div class="wrap">
