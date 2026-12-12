@@ -65,7 +65,7 @@ def nav(lang, page, himg, hw, hh, halt, eyebrow, h1, short, extra=""):
         f'<a href="{url(l, page)}" hreflang="{l}" lang="{l}"{" aria-current=true" if l == lang else ""}>{NAMES[l]}</a>'
         for l in LANGS
     )
-    mw = 900 if himg == "hero" else 800
+    mw = 750 if himg == "hero" else 800
     mid = f"/img/hero-s.webp 1300w, " if himg == "hero" else ""
     return f"""<header class="hero{' short' if short else ''}{' zoom' if page == 'home' else ''}">
   <img src="/img/{himg}.webp" srcset="/img/{himg}-m.webp {mw}w, {mid}/img/{himg}.webp {hw}w" sizes="100vw" width="{hw}" height="{hh}" alt="{halt}" fetchpriority="high">
@@ -153,7 +153,7 @@ def home(lang):
 </div></section>
 
 <section id="pool"><div class="wrap split">
-  <img src="/img/pool.webp" srcset="/img/pool-m.webp 700w, /img/pool-s.webp 1000w, /img/pool.webp 1400w" sizes="(min-width:860px) 52vw, 100vw" width="1400" height="1050" alt="{t['pool_alt']}" loading="lazy" decoding="async">
+  <img src="/img/pool.webp" srcset="/img/pool-m.webp 700w, /img/pool-s.webp 800w, /img/pool.webp 1400w" sizes="(min-width:860px) 52vw, 100vw" width="1400" height="1050" alt="{t['pool_alt']}" loading="lazy" decoding="async">
   <div>
     <p class="eyebrow">{t['pool_eyebrow']}</p>
     <h2>{t['pool_h2']}</h2>
@@ -302,7 +302,7 @@ def retreat(lang):
     <p>{t['rt_i_p1']}</p>
     <p>{t['rt_i_p2']}</p>
   </div>
-  <img src="/img/pool.webp" srcset="/img/pool-m.webp 700w, /img/pool-s.webp 1000w, /img/pool.webp 1400w" sizes="(min-width:860px) 48vw, 100vw" width="1400" height="1050" alt="{t['rt_pool_alt']}" loading="lazy" decoding="async">
+  <img src="/img/pool.webp" srcset="/img/pool-m.webp 700w, /img/pool-s.webp 800w, /img/pool.webp 1400w" sizes="(min-width:860px) 48vw, 100vw" width="1400" height="1050" alt="{t['rt_pool_alt']}" loading="lazy" decoding="async">
 </div></section>
 
 <section class="exp"><div class="wrap">
