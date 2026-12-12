@@ -64,7 +64,7 @@ def nav(lang, page, himg, hw, hh, halt, eyebrow, h1, short, extra=""):
     )
     mw = 900 if himg == "hero" else 800
     mid = f"/img/hero-s.webp 1300w, " if himg == "hero" else ""
-    return f"""<header class="hero{' short' if short else ''}">
+    return f"""<header class="hero{' short' if short else ''}{' zoom' if page == 'home' else ''}">
   <img src="/img/{himg}.webp" srcset="/img/{himg}-m.webp {mw}w, {mid}/img/{himg}.webp {hw}w" sizes="100vw" width="{hw}" height="{hh}" alt="{halt}" fetchpriority="high">
   <nav class="nav"><div class="wrap">
     <a href="{url(lang, 'home')}" aria-label="Ananta Boutique Retreat Hotel"><img src="/img/logo-light.svg" width="880" height="120" alt="{t['alt_logo']}"></a>

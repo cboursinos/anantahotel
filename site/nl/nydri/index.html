@@ -145,7 +145,12 @@ footer nav a:hover{color:#fff}
 .gallery{display:grid;gap:.75rem;grid-template-columns:repeat(2,1fr);margin-top:2.5rem}
 .gallery img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover}
 @media(min-width:860px){.gallery{grid-template-columns:repeat(3,1fr)}}
-.more{margin-top:1.5rem;text-align:center}</style>
+.more{margin-top:1.5rem;text-align:center}
+/* home hero: slow zoom and drift so the still image feels alive; transform only, so no layout or paint cost */
+.hero.zoom{overflow:hidden}
+.hero.zoom>img{animation:drift 28s ease-in-out infinite alternate;transform-origin:60% 55%;will-change:transform}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.12) translate3d(-1.5%,-1%,0)}}
+@media(prefers-reduced-motion:reduce){.hero.zoom>img{animation:none;will-change:auto}}</style>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});gtag("js",new Date());</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NLP7XT79"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Nydri, Lefkada: aan de voet van de heuvel", "inLanguage": "nl", "url": "https://anantahotel.gr/nl/nydri/", "about": {"@type": "Place", "name": "Nydri", "address": {"@type": "PostalAddress", "addressLocality": "Nydri", "addressRegion": "Lefkada", "addressCountry": "GR"}}, "isPartOf": {"@type": "WebSite", "url": "https://anantahotel.gr/"}}</script>
