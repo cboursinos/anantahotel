@@ -165,7 +165,11 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 legend{padding:0;margin-bottom:.5rem;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase}
 .opts{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem}
 .opts label{display:flex;align-items:center;gap:.5rem;font-size:.9rem;letter-spacing:.04em;text-transform:none}
-.opts input{width:auto;accent-color:#d6b48c}</style>
+.opts input{width:auto;accent-color:#d6b48c}
+.wa-fab{position:fixed;right:1rem;bottom:1rem;z-index:50;display:grid;place-items:center;width:3.4rem;height:3.4rem;border-radius:50%;background:#1f6f3d;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.wa-fab:hover{background:#17592f}
+.wa-fab{position:fixed;right:1rem;bottom:1rem;z-index:50;display:grid;place-items:center;width:3.4rem;height:3.4rem;border-radius:50%;background:#1f6f3d;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.wa-fab:hover{background:#17592f}</style>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});gtag("js",new Date());</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NLP7XT79"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Φιλοξενήστε retreat στο Ananta", "inLanguage": "el", "url": "https://anantahotel.gr/el/host-a-retreat/", "about": {"@type": "Hotel", "name": "Ananta Boutique Retreat Hotel", "url": "https://anantahotel.gr/el/"}, "isPartOf": {"@type": "WebSite", "url": "https://anantahotel.gr/"}}</script>
@@ -207,7 +211,7 @@ legend{padding:0;margin-bottom:.5rem;font-size:.72rem;letter-spacing:.2em;text-t
       <label><input type="checkbox" name="info" value="The Venue"> Τον χώρο</label>
       <label><input type="checkbox" name="info" value="The Villa"> Τη βίλα</label></div></fieldset>
     <div class="row">
-      <label>Πόσο μεγάλη είναι η ομάδα σας<select name="size"><option value="up to 8">έως 8</option><option value="up to 16">έως 16</option><option value="up to 20">έως 20</option><option value="up to 24">έως 24</option></select></label>
+      <label>Πόσο μεγάλη είναι η ομάδα σας<select name="size"><option value="up to 8">έως 8</option><option value="up to 16">έως 16</option></select></label>
       <label>Αριθμός διανυκτερεύσεων<input name="nights" type="number" min="1" inputmode="numeric"></label>
     </div>
     <fieldset><legend>Υπηρεσίες σεφ</legend><div class="opts">
@@ -217,10 +221,8 @@ legend{padding:0;margin-bottom:.5rem;font-size:.72rem;letter-spacing:.2em;text-t
     <label>Πώς μάθατε για εμάς<input name="heard"></label>
     <label>Ειδικά αιτήματα<textarea name="special"></textarea></label>
     <div class="actions">
-      <button class="btn solid" type="submit">Αποστολή με email</button>
-      <button class="btn" type="button" id="wa-send">Αποστολή στο WhatsApp</button>
+      <button class="btn solid" type="submit">Αποστολή στο WhatsApp</button>
     </div>
-    <p id="status" role="status"></p>
   </form>
 </div></section>
 </main>
@@ -230,9 +232,10 @@ legend{padding:0;margin-bottom:.5rem;font-size:.72rem;letter-spacing:.2em;text-t
   <p>Boutique Retreat Hotel · Νυδρί, Λευκάδα, Ελλάδα · Μόνο για ενήλικες (14+) · Σεζόν 2027</p>
   <p class="credit">Δημιουργία <a href="https://infinityweb.gr" rel="noopener">infinityweb.gr</a></p>
 </footer>
+<a class="wa-fab" href="https://wa.me/306973391643" rel="noopener" aria-label="Μιλήστε μας στο WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.5Z"/></svg></a>
 <script>
-const WHATSAPP = "306973391643", EMAIL = "lefkadabnb@gmail.com", HELLO = "Γεια σας Ananta, θα ήθελα να φιλοξενήσω ένα retreat με την ομάδα μου.", SUBJECT = "Αίτημα retreat από", SENT = "Ανοίγει η εφαρμογή email σας. Αν δεν συμβεί τίποτα, γράψτε στο";
-const f = document.getElementById("f"), st = document.getElementById("status");
+const WHATSAPP = "306973391643", HELLO = "Γεια σας Ananta, θα ήθελα να φιλοξενήσω ένα retreat με την ομάδα μου.";
+const f = document.getElementById("f");
 // The message goes to the hotel, so field labels stay in English; only the greeting is localised.
 const text = () => {
   const d = new FormData(f), g = (k) => d.get(k) || "-", all = (k) => d.getAll(k).join(", ") || "-";
@@ -246,15 +249,9 @@ document.getElementById("wa-direct").addEventListener("click", () => track("what
 f.addEventListener("submit", (e) => {
   e.preventDefault();
   if (!f.reportValidity()) return;
-  track("enquiry_form_submit", { form_id: "host_retreat", method: "email" });
-  location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(SUBJECT + " " + f.elements.name.value + " " + f.elements.surname.value)}&body=${encodeURIComponent(text())}`;
-  st.textContent = SENT + " " + EMAIL + ".";
-});
-document.getElementById("wa-send").onclick = () => {
-  if (!f.elements.name.reportValidity()) return;
   track("whatsapp_click", { link_location: "host_form" });
   window.open(wa(text()), "_blank", "noopener");
-};
+});
 </script>
 </body>
 </html>

@@ -95,6 +95,7 @@ def foot(lang):
   <p>{t['foot_line']}</p>
   <p class="credit">{t['foot_credit']} <a href="https://infinityweb.gr" rel="noopener">infinityweb.gr</a></p>
 </footer>
+<a class="wa-fab" href="https://wa.me/{WHATSAPP}" rel="noopener" aria-label="{t['ct_wa']}"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.5Z"/></svg></a>
 """
 
 
@@ -201,17 +202,15 @@ def home(lang):
     <label>{t['f_guests']}<select name="guests">{guests}</select></label>
     <label>{t['f_msg']}<textarea name="message"></textarea></label>
     <div class="actions">
-      <button class="btn solid" type="submit">{t['f_send_mail']}</button>
-      <button class="btn" type="button" id="wa-send">{t['f_send_wa']}</button>
+      <button class="btn solid" type="submit">{t['f_send_wa']}</button>
     </div>
-    <p id="status" role="status"></p>
   </form>
 </div></section>
 """
     h += foot(lang)
     h += f"""<script>
-const WHATSAPP = "{WHATSAPP}", EMAIL = "{EMAIL}", HELLO = {json.dumps(t['msg_hello'], ensure_ascii=False)}, SENT = {json.dumps(t['f_status'], ensure_ascii=False)};
-const f = document.getElementById("f"), st = document.getElementById("status");
+const WHATSAPP = "{WHATSAPP}", HELLO = {json.dumps(t['msg_hello'], ensure_ascii=False)};
+const f = document.getElementById("f");
 f.arrival.min = f.departure.min = new Date().toISOString().slice(0, 10);
 // The message goes to the hotel, so field labels stay in English; only the greeting is localised.
 const text = () => {{
@@ -226,15 +225,9 @@ document.getElementById("wa-direct").addEventListener("click", () => track("what
 f.addEventListener("submit", (e) => {{
   e.preventDefault();
   if (!f.reportValidity()) return;
-  track("enquiry_form_submit", {{ form_id: "enquiry", method: "email" }});
-  location.href = `mailto:${{EMAIL}}?subject=${{encodeURIComponent("2027 enquiry from " + f.elements.name.value)}}&body=${{encodeURIComponent(text())}}`;
-  st.textContent = SENT + " " + EMAIL + ".";
-}});
-document.getElementById("wa-send").onclick = () => {{
-  if (!f.elements.name.reportValidity()) return;
   track("whatsapp_click", {{ link_location: "contact_form" }});
   window.open(wa(text()), "_blank", "noopener");
-}};
+}});
 </script>
 </body>
 </html>
@@ -411,7 +404,7 @@ def host(lang):
     en_months = S["en"]["ho_months"].split(",")
     months = "".join(f'<label><input type="checkbox" name="months" value="{e}"> {m}</label>'
                      for e, m in zip(en_months, t["ho_months"].split(",")))
-    sizes = "".join(f'<option value="up to {n}">{t["ho_upto"].format(n=n)}</option>' for n in (8, 16, 20, 24))
+    sizes = "".join(f'<option value="up to {n}">{t["ho_upto"].format(n=n)}</option>' for n in (8, 16))
     h += f"""<section class="contact"><div class="wrap split">
   <div>
     <p class="eyebrow">{t['ho_eyebrow']}</p>
@@ -442,17 +435,15 @@ def host(lang):
     <label>{t['ho_heard']}<input name="heard"></label>
     <label>{t['ho_special']}<textarea name="special"></textarea></label>
     <div class="actions">
-      <button class="btn solid" type="submit">{t['f_send_mail']}</button>
-      <button class="btn" type="button" id="wa-send">{t['f_send_wa']}</button>
+      <button class="btn solid" type="submit">{t['f_send_wa']}</button>
     </div>
-    <p id="status" role="status"></p>
   </form>
 </div></section>
 """
     h += foot(lang)
     h += f"""<script>
-const WHATSAPP = "{WHATSAPP}", EMAIL = "{EMAIL}", HELLO = {json.dumps(t['ho_hello'], ensure_ascii=False)}, SUBJECT = {json.dumps(t['ho_subject'], ensure_ascii=False)}, SENT = {json.dumps(t['f_status'], ensure_ascii=False)};
-const f = document.getElementById("f"), st = document.getElementById("status");
+const WHATSAPP = "{WHATSAPP}", HELLO = {json.dumps(t['ho_hello'], ensure_ascii=False)};
+const f = document.getElementById("f");
 // The message goes to the hotel, so field labels stay in English; only the greeting is localised.
 const text = () => {{
   const d = new FormData(f), g = (k) => d.get(k) || "-", all = (k) => d.getAll(k).join(", ") || "-";
@@ -466,15 +457,9 @@ document.getElementById("wa-direct").addEventListener("click", () => track("what
 f.addEventListener("submit", (e) => {{
   e.preventDefault();
   if (!f.reportValidity()) return;
-  track("enquiry_form_submit", {{ form_id: "host_retreat", method: "email" }});
-  location.href = `mailto:${{EMAIL}}?subject=${{encodeURIComponent(SUBJECT + " " + f.elements.name.value + " " + f.elements.surname.value)}}&body=${{encodeURIComponent(text())}}`;
-  st.textContent = SENT + " " + EMAIL + ".";
-}});
-document.getElementById("wa-send").onclick = () => {{
-  if (!f.elements.name.reportValidity()) return;
   track("whatsapp_click", {{ link_location: "host_form" }});
   window.open(wa(text()), "_blank", "noopener");
-}};
+}});
 </script>
 </body>
 </html>
