@@ -323,6 +323,29 @@ def retreat(lang):
   </div>
 </div></section>
 """
+    rooms_g = "".join(
+        f'    <img src="/img/{f}.webp" srcset="/img/{f}-m.webp {m}w, /img/{f}.webp {w}w" sizes="(min-width:860px) 33vw, 50vw" width="{w}" height="{hh}" alt="{alt}" loading="lazy" decoding="async">\n'
+        for f, w, hh, m, alt in (
+            ("s1", 1400, 791, 700, t["acc_g1_alt"]), ("lounge", 1320, 790, 660, t["su1_alt"]),
+            ("s2", 1000, 751, 600, t["su2_alt"]), ("s3", 1000, 752, 600, t["acc_g3_alt"]),
+            ("s5", 1000, 751, 600, t["su3_alt"]), ("s4", 1000, 751, 600, t["su4_alt"])))
+    th = "".join(f"    <article><h3>{t[f'rt_th{i}_h']}</h3><p>{t[f'rt_th{i}_p']}</p></article>\n" for i in range(1, 7))
+    h += f"""<section class="exp"><div class="wrap">
+  <p class="eyebrow">{t['rt_th_eyebrow']}</p>
+  <h2>{t['rt_th_h2']}</h2>
+  <div class="prose"><p>{t['rt_th_p']}</p></div>
+  <div class="grid5">
+{th}  </div>
+</div></section>
+
+<section class="exp"><div class="wrap">
+  <p class="eyebrow">{t['su_eyebrow']}</p>
+  <h2>{t['su_h2']}</h2>
+  <div class="gallery">
+{rooms_g}  </div>
+  <p class="more"><a href="{url(lang, 'accommodation')}">{t['acc_more']}</a></p>
+</div></section>
+"""
     h += cta(lang, t["rt_cta_h2"], t["rt_cta_p"]) + foot(lang) + "</body>\n</html>\n"
     return h
 

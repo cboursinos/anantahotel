@@ -106,6 +106,14 @@ EN = dict(
     rt_adults="Ananta is adults-only, welcoming guests aged 14 and over.",
     rt_groups="Yoga teachers and groups planning a retreat for 2027 are welcome to get in touch. We can accommodate up to 16 guests.",
     rt_cta_h2="Plan your retreat", rt_cta_p="Tell us your dates and we will reply personally with availability and early booking rates.",
+    rt_th_eyebrow="Sound &amp; wellbeing", rt_th_h2="Sound healing, massage and nature with Chris",
+    rt_th_p="Chris is a spiritual coach, Level 2 Sound Healing Academy (SHA) practitioner and IPHM accredited therapist. His sessions are tailor-made to restore balance, release stress and nurture well-being, for groups and individual guests.",
+    rt_th1_h="Group sound bath &amp; meditation", rt_th1_p="Crystal and Tibetan singing bowls, gongs, Koshi and Kenashi chimes and traditional instruments guide your group into deep relaxation.",
+    rt_th2_h="1:1 sound healing", rt_th2_p="A personal session built around your intention, using mainly singing bowls and tuning forks to harmonise your frequency and release energetic blockages.",
+    rt_th3_h="Sonic full-body massage", rt_th3_p="Tibetan singing bowls placed on and around the body: gentle vibrations that soothe the muscles and harmonise your energy field.",
+    rt_th4_h="Release your voice", rt_th4_p="A 2-hour workshop on using your own voice for self-healing.",
+    rt_th5_h="Mindfulness nature walks &amp; forest bathing", rt_th5_p="Guided walks in nature for deep inner calm and a stronger sense of grounding.",
+    rt_th6_h="Massage", rt_th6_p="From a dedicated athlete and kite surfer with an expert knowledge of anatomy: a thoughtful massage tailored to your physical needs.",
 )
 
 EL = dict(
@@ -210,6 +218,14 @@ EL = dict(
     rt_adults="Το Ananta είναι μόνο για ενήλικες και υποδέχεται επισκέπτες άνω των 14 ετών.",
     rt_groups="Δάσκαλοι yoga και ομάδες που σχεδιάζουν retreat για το 2027 είναι ευπρόσδεκτοι να επικοινωνήσουν μαζί μας. Μπορούμε να φιλοξενήσουμε έως 16 επισκέπτες.",
     rt_cta_h2="Σχεδιάστε το retreat σας", rt_cta_p="Πείτε μας τις ημερομηνίες σας και θα σας απαντήσουμε προσωπικά με διαθεσιμότητα και τιμές πρώιμης κράτησης.",
+    rt_th_eyebrow="Ήχος &amp; ευεξία", rt_th_h2="Ηχοθεραπεία, μασάζ και φύση με τον Chris",
+    rt_th_p="Ο Chris είναι πνευματικός coach, practitioner Level 2 της Sound Healing Academy (SHA) και θεραπευτής με πιστοποίηση IPHM. Οι συνεδρίες του σχεδιάζονται ειδικά για να αποκαταστήσουν την ισορροπία, να απελευθερώσουν το άγχος και να τροφοδοτήσουν την ευεξία, για ομάδες και μεμονωμένους επισκέπτες.",
+    rt_th1_h="Ομαδικό sound bath &amp; διαλογισμός ήχου", rt_th1_p="Κρυστάλλινα και θιβετιανά καμπάνα-μπολ, γκονγκ, chimes Koshi και Kenashi και παραδοσιακά όργανα οδηγούν την ομάδα σας σε βαθιά χαλάρωση.",
+    rt_th2_h="Ατομική ηχοθεραπεία 1:1", rt_th2_p="Μια προσωπική συνεδρία γύρω από την πρόθεσή σας, κυρίως με singing bowls και διαπασών, για να εναρμονίσει τη συχνότητά σας και να απελευθερώσει ενεργειακά μπλοκαρίσματα.",
+    rt_th3_h="Ηχητικό μασάζ ολόκληρου του σώματος", rt_th3_p="Θιβετιανά singing bowls τοποθετημένα πάνω και γύρω από το σώμα: απαλές δονήσεις που χαλαρώνουν τους μύες και εναρμονίζουν το ενεργειακό σας πεδίο.",
+    rt_th4_h="Απελευθερώστε τη φωνή σας", rt_th4_p="Εργαστήριο 2 ωρών για το πώς να χρησιμοποιείτε τη φωνή σας για αυτοθεραπεία.",
+    rt_th5_h="Mindfulness περίπατοι στη φύση &amp; forest bathing", rt_th5_p="Καθοδηγούμενοι περίπατοι στη φύση για βαθιά εσωτερική ηρεμία και πιο στέρεη σύνδεση με τη γη.",
+    rt_th6_h="Μασάζ", rt_th6_p="Από έναν αθλητή και kite surfer με άριστη γνώση της ανατομίας: ένα προσεκτικό μασάζ προσαρμοσμένο στις σωματικές σας ανάγκες.",
 )
 
 IT = dict(
@@ -314,6 +330,14 @@ IT = dict(
     rt_adults="Ananta è un hotel solo per adulti e accoglie ospiti dai 14 anni in su.",
     rt_groups="Insegnanti di yoga e gruppi che pianificano un retreat per il 2027 sono invitati a contattarci. Possiamo ospitare fino a 16 persone.",
     rt_cta_h2="Pianificate il vostro retreat", rt_cta_p="Indicateci le vostre date e vi risponderemo personalmente con disponibilità e tariffe per la prenotazione anticipata.",
+    rt_th_eyebrow="Suono &amp; benessere", rt_th_h2="Sound healing, massaggio e natura con Chris",
+    rt_th_p="Chris è un coach spirituale, practitioner di Livello 2 della Sound Healing Academy (SHA) e terapista accreditato IPHM. Le sue sessioni sono create su misura per ritrovare equilibrio, sciogliere lo stress e nutrire il benessere, per gruppi e singoli ospiti.",
+    rt_th1_h="Bagno sonoro di gruppo &amp; meditazione sonora", rt_th1_p="Campane tibetane e di cristallo, gong, campanelli Koshi e Kenashi e strumenti tradizionali accompagnano il gruppo in un rilassamento profondo.",
+    rt_th2_h="Sound healing 1:1", rt_th2_p="Una sessione personale costruita sulla vostra intenzione, con campane tibetane e diapason, per armonizzare la vostra frequenza e sciogliere i blocchi energetici.",
+    rt_th3_h="Massaggio sonoro su tutto il corpo", rt_th3_p="Campane tibetane appoggiate sul corpo e intorno ad esso: vibrazioni delicate che sciolgono i muscoli e armonizzano il campo energetico.",
+    rt_th4_h="Libera la tua voce", rt_th4_p="Un workshop di 2 ore su come usare la propria voce per l’auto-guarigione.",
+    rt_th5_h="Camminate di mindfulness &amp; forest bathing", rt_th5_p="Camminate guidate nella natura per una calma interiore profonda e un maggiore senso di radicamento.",
+    rt_th6_h="Massaggio", rt_th6_p="Da un atleta e kitesurfer con un’ottima conoscenza dell’anatomia: un massaggio attento, su misura per le vostre esigenze fisiche.",
 )
 
 DE = dict(
@@ -418,6 +442,14 @@ DE = dict(
     rt_adults="Ananta ist ein Hotel nur für Erwachsene und heißt Gäste ab 14 Jahren willkommen.",
     rt_groups="Yogalehrer und Gruppen, die 2027 ein Retreat planen, können sich gern bei uns melden. Wir können bis zu 16 Gäste beherbergen.",
     rt_cta_h2="Planen Sie Ihr Retreat", rt_cta_p="Nennen Sie uns Ihre Reisedaten, und wir antworten persönlich mit Verfügbarkeit und Frühbucherpreisen.",
+    rt_th_eyebrow="Klang &amp; Wohlbefinden", rt_th_h2="Klangheilung, Massage und Natur mit Chris",
+    rt_th_p="Chris ist spiritueller Coach, Level-2-Practitioner der Sound Healing Academy (SHA) und IPHM-akkreditierter Therapeut. Seine Sitzungen sind maßgeschneidert, um Balance wiederherzustellen, Stress zu lösen und das Wohlbefinden zu stärken, für Gruppen und einzelne Gäste.",
+    rt_th1_h="Klangbad &amp; Klangmeditation für Gruppen", rt_th1_p="Kristall- und tibetische Klangschalen, Gongs, Koshi- und Kenashi-Chimes und traditionelle Instrumente führen Ihre Gruppe in tiefe Entspannung.",
+    rt_th2_h="Klangheilung 1:1", rt_th2_p="Eine persönliche Sitzung rund um Ihre Intention, überwiegend mit Klangschalen und Stimmgabeln, um Ihre Frequenz zu harmonisieren und energetische Blockaden zu lösen.",
+    rt_th3_h="Klangmassage für den ganzen Körper", rt_th3_p="Tibetische Klangschalen auf und um den Körper: sanfte Schwingungen, die die Muskeln beruhigen und Ihr Energiefeld harmonisieren.",
+    rt_th4_h="Befreien Sie Ihre Stimme", rt_th4_p="Ein 2-stündiger Workshop darüber, wie Sie Ihre Stimme zur Selbstheilung nutzen.",
+    rt_th5_h="Achtsame Naturwanderungen &amp; Waldbaden", rt_th5_p="Geführte Spaziergänge in der Natur für tiefe innere Ruhe und mehr Erdung.",
+    rt_th6_h="Massage", rt_th6_p="Von einem engagierten Sportler und Kitesurfer mit fundierter Kenntnis der Anatomie: eine aufmerksame Massage, abgestimmt auf Ihre körperlichen Bedürfnisse.",
 )
 
 NL = dict(
@@ -522,6 +554,14 @@ NL = dict(
     rt_adults="Ananta is een hotel alleen voor volwassenen en verwelkomt gasten vanaf 14 jaar.",
     rt_groups="Yogadocenten en groepen die een retreat voor 2027 plannen, zijn welkom om contact op te nemen. Wij kunnen tot 16 gasten ontvangen.",
     rt_cta_h2="Plan uw retreat", rt_cta_p="Laat ons uw data weten en we antwoorden persoonlijk met beschikbaarheid en vroegboektarieven.",
+    rt_th_eyebrow="Klank &amp; welzijn", rt_th_h2="Klankheling, massage en natuur met Chris",
+    rt_th_p="Chris is spiritueel coach, Level 2 Sound Healing Academy (SHA) practitioner en IPHM-geaccrediteerd therapeut. Zijn sessies zijn op maat gemaakt om balans te herstellen, stress los te laten en welzijn te voeden, voor groepen en individuele gasten.",
+    rt_th1_h="Groepsklankbad &amp; klankmeditatie", rt_th1_p="Kristallen en Tibetaanse klankschalen, gongs, Koshi- en Kenashi-chimes en traditionele instrumenten brengen uw groep in diepe ontspanning.",
+    rt_th2_h="Klankheling 1:1", rt_th2_p="Een persoonlijke sessie rond uw intentie, vooral met klankschalen en stemvorken, om uw frequentie te harmoniseren en energetische blokkades los te laten.",
+    rt_th3_h="Klankmassage voor het hele lichaam", rt_th3_p="Tibetaanse klankschalen op en rond het lichaam: zachte trillingen die de spieren kalmeren en uw energieveld harmoniseren.",
+    rt_th4_h="Bevrijd uw stem", rt_th4_p="Een workshop van 2 uur over het gebruik van uw stem voor zelfheling.",
+    rt_th5_h="Mindfulness-natuurwandelingen &amp; bosbaden", rt_th5_p="Begeleide wandelingen in de natuur voor diepe innerlijke rust en een sterker gevoel van aarding.",
+    rt_th6_h="Massage", rt_th6_p="Van een toegewijd atleet en kitesurfer met grondige kennis van de anatomie: een zorgvuldige massage afgestemd op uw lichamelijke behoeften.",
 )
 
 RO = dict(
@@ -626,6 +666,14 @@ RO = dict(
     rt_adults="Ananta este un hotel doar pentru adulți și primește oaspeți începând de la 14 ani.",
     rt_groups="Profesorii de yoga și grupurile care plănuiesc un retreat în 2027 sunt bineveniți să ne contacteze. Putem găzdui până la 16 oaspeți.",
     rt_cta_h2="Planificați-vă retreatul", rt_cta_p="Spuneți-ne datele dumneavoastră și vă vom răspunde personal cu disponibilitatea și tarifele pentru rezervări anticipate.",
+    rt_th_eyebrow="Sunet &amp; stare de bine", rt_th_h2="Terapie prin sunet, masaj și natură cu Chris",
+    rt_th_p="Chris este coach spiritual, practitioner Nivel 2 Sound Healing Academy (SHA) și terapeut acreditat IPHM. Ședințele lui sunt create la comandă pentru a reface echilibrul, a elibera stresul și a hrăni starea de bine, pentru grupuri și oaspeți individuali.",
+    rt_th1_h="Baie sonoră de grup &amp; meditație sonoră", rt_th1_p="Boluri cântătoare de cristal și tibetane, gonguri, clopoței Koshi și Kenashi și instrumente tradiționale vă conduc grupul într-o relaxare profundă.",
+    rt_th2_h="Terapie prin sunet 1:1", rt_th2_p="O ședință personală construită în jurul intenției dvs., în principal cu boluri cântătoare și diapazoane, pentru a armoniza frecvența și a elibera blocajele energetice.",
+    rt_th3_h="Masaj sonor pentru tot corpul", rt_th3_p="Boluri cântătoare tibetane așezate pe corp și în jurul lui: vibrații blânde care relaxează mușchii și armonizează câmpul energetic.",
+    rt_th4_h="Eliberați-vă vocea", rt_th4_p="Un atelier de 2 ore despre cum să vă folosiți vocea pentru auto-vindecare.",
+    rt_th5_h="Plimbări mindfulness în natură &amp; forest bathing", rt_th5_p="Plimbări ghidate în natură pentru calm interior profund și o mai bună ancorare.",
+    rt_th6_h="Masaj", rt_th6_p="De la un sportiv și kitesurfer cu cunoștințe aprofundate de anatomie: un masaj atent, adaptat nevoilor dvs. fizice.",
 )
 
 S = {"en": EN, "el": EL, "it": IT, "de": DE, "nl": NL, "ro": RO}
