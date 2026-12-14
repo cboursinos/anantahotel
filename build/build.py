@@ -8,8 +8,8 @@ from i18n import S, NAMES  # noqa: E402
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / "site"
 DOMAIN = "https://anantahotel.gr"
-WHATSAPP, EMAIL = "306973391643", "info@anantahotel.gr"
-PATHS = {"home": "", "retreat": "retreat-lefkada/", "accommodation": "accommodation/", "nydri": "nydri/"}
+WHATSAPP, EMAIL = "306973391643", "lefkadabnb@gmail.com"
+PATHS = {"home": "", "retreat": "retreat-lefkada/", "accommodation": "accommodation/", "nydri": "nydri/", "host": "host-a-retreat/"}
 LANGS = list(S)
 def _preload(files):
     return "\n".join(f'<link rel="preload" href="/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>' for f in files)
@@ -72,9 +72,9 @@ def nav(lang, page, himg, hw, hh, halt, eyebrow, h1, short, extra=""):
   <nav class="nav"><div class="wrap">
     <a href="{url(lang, 'home')}" aria-label="Ananta Boutique Retreat Hotel"><img src="/img/logo-light.svg" width="920" height="116" alt="{t['alt_logo']}"></a>
     <div class="right">
-      <div class="links"><a href="{url(lang, 'retreat')}"{cur('retreat')}>{t['nav_retreat']}</a><a href="{url(lang, 'accommodation')}"{cur('accommodation')}>{t['nav_acc']}</a><a href="{url(lang, 'nydri')}"{cur('nydri')}>{t['nav_nydri']}</a><a href="{url(lang, 'home')}#contact">{t['nav_enquire']}</a></div>
+      <div class="links"><a href="{url(lang, 'retreat')}"{cur('retreat')}>{t['nav_retreat']}</a><a href="{url(lang, 'accommodation')}"{cur('accommodation')}>{t['nav_acc']}</a><a href="{url(lang, 'nydri')}"{cur('nydri')}>{t['nav_nydri']}</a><a href="{url(lang, 'host')}"{cur('host')}>{t['nav_host']}</a><a href="{url(lang, 'home')}#contact">{t['nav_enquire']}</a></div>
       <details class="lang"><summary aria-label="{t['aria_lang']}">{lang.upper()}</summary><div>{langs}</div></details>
-      <details class="lang menu"><summary aria-label="{t['aria_pages']}"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" stroke-width="1.5"/></svg></summary><div><a href="{url(lang, 'home')}">{t['foot_home']}</a><a href="{url(lang, 'retreat')}"{cur('retreat')}>{t['nav_retreat']}</a><a href="{url(lang, 'accommodation')}"{cur('accommodation')}>{t['nav_acc']}</a><a href="{url(lang, 'nydri')}"{cur('nydri')}>{t['nav_nydri']}</a></div></details>
+      <details class="lang menu"><summary aria-label="{t['aria_pages']}"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" stroke-width="1.5"/></svg></summary><div><a href="{url(lang, 'home')}">{t['foot_home']}</a><a href="{url(lang, 'retreat')}"{cur('retreat')}>{t['nav_retreat']}</a><a href="{url(lang, 'accommodation')}"{cur('accommodation')}>{t['nav_acc']}</a><a href="{url(lang, 'nydri')}"{cur('nydri')}>{t['nav_nydri']}</a><a href="{url(lang, 'host')}"{cur('host')}>{t['nav_host']}</a></div></details>
     </div>
   </div></nav>
   <div class="wrap hero-copy" id="top">
@@ -90,7 +90,7 @@ def foot(lang):
     t = S[lang]
     return f"""</main>
 <footer>
-  <nav aria-label="{t['aria_pages']}"><a href="{url(lang, 'home')}">{t['foot_home']}</a><a href="{url(lang, 'retreat')}">{t['foot_retreat']}</a><a href="{url(lang, 'accommodation')}">{t['nav_acc']}</a><a href="{url(lang, 'nydri')}">{t['nav_nydri']}</a><a href="{url(lang, 'home')}#contact">{t['nav_enquire']}</a></nav>
+  <nav aria-label="{t['aria_pages']}"><a href="{url(lang, 'home')}">{t['foot_home']}</a><a href="{url(lang, 'retreat')}">{t['foot_retreat']}</a><a href="{url(lang, 'accommodation')}">{t['nav_acc']}</a><a href="{url(lang, 'nydri')}">{t['nav_nydri']}</a><a href="{url(lang, 'host')}">{t['nav_host']}</a><a href="{url(lang, 'home')}#contact">{t['nav_enquire']}</a></nav>
   <img src="/img/logo-full-light.svg" width="1400" height="520" alt="{t['alt_logo']}" loading="lazy">
   <p>{t['foot_line']}</p>
   <p class="credit">{t['foot_credit']} <a href="https://infinityweb.gr" rel="noopener">infinityweb.gr</a></p>
@@ -320,6 +320,7 @@ def retreat(lang):
     <p>{t['rt_where_a']} <a href="{url(lang, 'nydri')}">{t['rt_where_link']}</a>{t['rt_where_b']}</p>
     <p>{t['rt_adults']}</p>
     <p>{t['rt_groups']}</p>
+    <a class="btn" href="{url(lang, 'host')}">{t['nav_host']}</a>
   </div>
 </div></section>
 """
@@ -399,10 +400,92 @@ def accommodation(lang):
     return h
 
 
+def host(lang):
+    t = S[lang]
+    ld = {"@context": "https://schema.org", "@type": "WebPage", "name": t["ho_h1"], "inLanguage": lang,
+          "url": f"{DOMAIN}{url(lang, 'host')}",
+          "about": {"@type": "Hotel", "name": "Ananta Boutique Retreat Hotel", "url": f"{DOMAIN}{url(lang, 'home')}"},
+          "isPartOf": {"@type": "WebSite", "url": f"{DOMAIN}/"}}
+    h = head(lang, "host", t["ho_title"], t["ho_desc"], t["ho_title"], ld)
+    h += nav(lang, "host", "hero", 1920, 1440, t["rt_hero_alt"], t["ho_eyebrow"], t["ho_h1"], True)
+    en_months = S["en"]["ho_months"].split(",")
+    months = "".join(f'<label><input type="checkbox" name="months" value="{e}"> {m}</label>'
+                     for e, m in zip(en_months, t["ho_months"].split(",")))
+    sizes = "".join(f'<option value="up to {n}">{t["ho_upto"].format(n=n)}</option>' for n in (8, 16, 20, 24))
+    h += f"""<section class="contact"><div class="wrap split">
+  <div>
+    <p class="eyebrow">{t['ho_eyebrow']}</p>
+    <h2>{t['ho_h2']}</h2>
+    <p>{t['ho_p1']}</p>
+    <p>{t['ho_p2']}</p>
+    <p>{t['ho_req']}</p>
+    <a class="btn" id="wa-direct" href="https://wa.me/{WHATSAPP}" rel="noopener">{t['ct_wa']}</a>
+  </div>
+  <form id="f" novalidate>
+    <div class="row">
+      <label>{t['f_name']} *<input name="name" autocomplete="given-name" required></label>
+      <label>{t['f_surname']} *<input name="surname" autocomplete="family-name" required></label>
+    </div>
+    <label>{t['f_email']} *<input name="email" type="email" autocomplete="email" required></label>
+    <fieldset><legend>{t['ho_months_l']}</legend><div class="opts">{months}</div></fieldset>
+    <fieldset><legend>{t['ho_info_l']}</legend><div class="opts">
+      <label><input type="checkbox" name="info" value="The Venue"> {t['ho_venue']}</label>
+      <label><input type="checkbox" name="info" value="The Villa"> {t['ho_villa']}</label></div></fieldset>
+    <div class="row">
+      <label>{t['ho_size']}<select name="size">{sizes}</select></label>
+      <label>{t['ho_nights']}<input name="nights" type="number" min="1" inputmode="numeric"></label>
+    </div>
+    <fieldset><legend>{t['ho_chef']}</legend><div class="opts">
+      <label><input type="radio" name="chef" value="Yes"> {t['ho_yes']}</label>
+      <label><input type="radio" name="chef" value="No"> {t['ho_no']}</label></div></fieldset>
+    <label>{t['ho_plans']}<textarea name="plans"></textarea></label>
+    <label>{t['ho_heard']}<input name="heard"></label>
+    <label>{t['ho_special']}<textarea name="special"></textarea></label>
+    <div class="actions">
+      <button class="btn solid" type="submit">{t['f_send_mail']}</button>
+      <button class="btn" type="button" id="wa-send">{t['f_send_wa']}</button>
+    </div>
+    <p id="status" role="status"></p>
+  </form>
+</div></section>
+"""
+    h += foot(lang)
+    h += f"""<script>
+const WHATSAPP = "{WHATSAPP}", EMAIL = "{EMAIL}", HELLO = {json.dumps(t['ho_hello'], ensure_ascii=False)}, SUBJECT = {json.dumps(t['ho_subject'], ensure_ascii=False)}, SENT = {json.dumps(t['f_status'], ensure_ascii=False)};
+const f = document.getElementById("f"), st = document.getElementById("status");
+// The message goes to the hotel, so field labels stay in English; only the greeting is localised.
+const text = () => {{
+  const d = new FormData(f), g = (k) => d.get(k) || "-", all = (k) => d.getAll(k).join(", ") || "-";
+  return `${{HELLO}}\\nName: ${{g("name")}} ${{g("surname")}}\\nEmail: ${{g("email")}}\\nPreferred months: ${{all("months")}}\\nInterested in: ${{all("info")}}\\nGroup size: ${{g("size")}}\\nNights: ${{g("nights")}}\\nChef services: ${{g("chef")}}\\nPlans: ${{g("plans")}}\\nHeard about us: ${{g("heard")}}\\nSpecial requests: ${{g("special")}}`;
+}};
+const wa = (t) => `https://wa.me/${{WHATSAPP}}?text=${{encodeURIComponent(t)}}`;
+document.getElementById("wa-direct").href = wa(HELLO);
+// GTM events. No personal data is ever sent to the dataLayer.
+const track = (event, extra) => window.dataLayer.push({{ event, page_language: document.documentElement.lang, ...extra }});
+document.getElementById("wa-direct").addEventListener("click", () => track("whatsapp_click", {{ link_location: "host_direct" }}));
+f.addEventListener("submit", (e) => {{
+  e.preventDefault();
+  if (!f.reportValidity()) return;
+  track("enquiry_form_submit", {{ form_id: "host_retreat", method: "email" }});
+  location.href = `mailto:${{EMAIL}}?subject=${{encodeURIComponent(SUBJECT + " " + f.elements.name.value + " " + f.elements.surname.value)}}&body=${{encodeURIComponent(text())}}`;
+  st.textContent = SENT + " " + EMAIL + ".";
+}});
+document.getElementById("wa-send").onclick = () => {{
+  if (!f.elements.name.reportValidity()) return;
+  track("whatsapp_click", {{ link_location: "host_form" }});
+  window.open(wa(text()), "_blank", "noopener");
+}};
+</script>
+</body>
+</html>
+"""
+    return h
+
+
 def main():
     count = 0
     for lang in LANGS:
-        for page, fn in (("home", home), ("retreat", retreat), ("accommodation", accommodation), ("nydri", nydri)):
+        for page, fn in (("home", home), ("retreat", retreat), ("accommodation", accommodation), ("nydri", nydri), ("host", host)):
             d = OUT / url(lang, page).strip("/")
             d.mkdir(parents=True, exist_ok=True)
             (d / "index.html").write_text(fn(lang), encoding="utf-8")
