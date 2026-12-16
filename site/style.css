@@ -166,3 +166,7 @@ legend{padding:0;margin-bottom:.5rem;font-size:.72rem;letter-spacing:.2em;text-t
 .terms ul{list-style:none;padding:0}
 .terms li{padding-left:1rem;position:relative;margin-bottom:.4rem}
 .terms li::before{content:"–";position:absolute;left:0;color:var(--tan)}
+
+/* adjacent sections on the same background: don't stack their padding into one oversized gap */
+section:not(.exp):not(.contact)+section:not(.exp):not(.contact){padding-top:0}
+.exp+.exp{padding-top:0}

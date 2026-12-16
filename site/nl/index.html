@@ -190,7 +190,11 @@ legend{padding:0;margin-bottom:.5rem;font-size:.72rem;letter-spacing:.2em;text-t
 .terms h3{font-size:1.3rem;margin-bottom:.6rem}
 .terms ul{list-style:none;padding:0}
 .terms li{padding-left:1rem;position:relative;margin-bottom:.4rem}
-.terms li::before{content:"–";position:absolute;left:0;color:var(--tan)}</style>
+.terms li::before{content:"–";position:absolute;left:0;color:var(--tan)}
+
+/* adjacent sections on the same background: don't stack their padding into one oversized gap */
+section:not(.exp):not(.contact)+section:not(.exp):not(.contact){padding-top:0}
+.exp+.exp{padding-top:0}</style>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});gtag("js",new Date());</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NLP7XT79"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Hotel", "name": "Ananta Boutique Retreat Hotel", "description": "Ananta, boutique retreat hotel boven Nydri op Lefkada: zwembad en jacuzzi, yoga, spa, ontbijt en zeezicht. Alleen volwassenen (14+). Opening 2027.", "url": "https://anantahotel.gr/nl/", "image": "https://anantahotel.gr/img/og.jpg", "numberOfRooms": 7, "inLanguage": "nl", "address": {"@type": "PostalAddress", "addressLocality": "Nydri", "addressRegion": "Lefkada", "addressCountry": "GR"}, "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Swimming pool", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Jacuzzi", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Yoga", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Spa", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Massage", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Breakfast", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Bar", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Cafe", "value": true}]}</script>
@@ -256,27 +260,27 @@ legend{padding:0;margin-bottom:.5rem;font-size:.72rem;letter-spacing:.2em;text-t
   <div class="rooms">
     <article>
       <img src="/img/lounge.webp" srcset="/img/lounge-m.webp 660w, /img/lounge.webp 1320w" sizes="(min-width:700px) 540px, 100vw" width="1320" height="790" alt="Woon- en keukengedeelte van het appartement met twee slaapkamers bij Ananta" loading="lazy" decoding="async">
-      <h3>Het Appartement</h3>
+      <h3>Groot appartement met twee slaapkamers</h3>
       <p class="eyebrow">Twee slaapkamers · 4 tot 8 gasten</p>
       <p>Onze grootste ruimte: een royaal appartement met twee slaapkamers, open woonkamer en keuken, gemaakt voor families en vrienden die samen reizen.</p>
     </article>
     <article>
       <img src="/img/s2.webp" srcset="/img/s2-m.webp 600w, /img/s2.webp 1000w" sizes="(min-width:700px) 540px, 100vw" width="1000" height="750" alt="Suite met bergzicht en glazen badkamer" loading="lazy" decoding="async">
-      <h3>Suite met bergzicht</h3>
+      <h3>Suite met jacuzzi en bergzicht</h3>
       <p class="eyebrow">2 tot 4 gasten</p>
       <p>Een rustige suite met uitzicht op de met olijfbomen bedekte heuvels en bergen.</p>
     </article>
     <article>
       <img src="/img/s5.webp" srcset="/img/s5-m.webp 600w, /img/s5.webp 1000w" sizes="(min-width:700px) 540px, 100vw" width="1000" height="750" alt="Suite met toegang tot het terras, uitzicht op zwembad en zee" loading="lazy" decoding="async">
-      <h3>Suite met zwembad- &amp; zeezicht</h3>
+      <h3>Suite met jacuzzi, zwembad- &amp; zeezicht</h3>
       <p class="eyebrow">2 tot 4 gasten</p>
       <p>Opent naar het terras, met het zwembad dichtbij en de zee daarachter.</p>
     </article>
     <article>
       <img src="/img/s4.webp" srcset="/img/s4-m.webp 600w, /img/s4.webp 1000w" sizes="(min-width:700px) 540px, 100vw" width="1000" height="750" alt="Boutique suite met gevlochten hoofdbordpanelen" loading="lazy" decoding="async">
       <h3>Boutique Suites</h3>
-      <p class="eyebrow">Vier suites · elk 2 gasten</p>
-      <p>Vier intieme suites voor twee, met eikenhout, linnen en een rustig gevoel van luxe.</p>
+      <p class="eyebrow">Vier suites · elk 2 tot 3 gasten</p>
+      <p>Vier intieme suites voor twee of drie gasten, met eikenhout, linnen en een rustig gevoel van luxe.</p>
     </article>
   </div>
   <p class="note">Architectonische visualisaties. De uiteindelijke afwerking kan afwijken. Ananta is een hotel alleen voor volwassenen en verwelkomt gasten vanaf 14 jaar.</p>

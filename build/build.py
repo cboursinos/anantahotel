@@ -346,7 +346,6 @@ def retreat(lang):
     <p class="eyebrow">{t['rt_where_eyebrow']}</p>
     <h2>{t['rt_where_h2']}</h2>
     <p>{t['rt_where_a']} <a href="{url(lang, 'nydri')}">{t['rt_where_link']}</a>{t['rt_where_b']}</p>
-    <p>{t['rt_where_c']}</p>
     <p>{t['rt_adults']}</p>
     <p>{t['rt_groups']}</p>
     <a class="btn" href="{url(lang, 'host')}">{t['nav_host']}</a>
@@ -377,6 +376,23 @@ def retreat(lang):
 {rooms_g}  </div>
   <p class="more"><a href="{url(lang, 'accommodation')}">{t['acc_more']}</a></p>
 </div></section>
+"""
+    loc = "".join(f"<div><dt>{n}</dt><dd>{l}</dd></div>" for n, l in zip(("≈ 1 km", "≈ 15 min", "≈ 17 km", "≈ 40 min"), t["rt_loc_stats"].split("|")))
+    h += f"""<section id="location"><div class="wrap">
+  <div class="split">
+    <div class="prose">
+      <p class="eyebrow">{t['rt_loc_eyebrow']}</p>
+      <h2>{t['rt_loc_h2']}</h2>
+      <p>{t['rt_loc_p1']}</p>
+      <p>{t['rt_loc_p2']}</p>
+      <p class="note">GPS 38.71601, 20.70734</p>
+      <a class="btn" href="{url(lang, 'nydri')}">{t['rt_loc_more']}</a>
+    </div>
+    <img src="/img/nydri-bay.webp" srcset="/img/nydri-bay-m.webp 600w, /img/nydri-bay.webp 1200w" sizes="(min-width:860px) 48vw, 100vw" width="1200" height="800" alt="{t['ny_bay_alt']}" loading="lazy" decoding="async">
+  </div>
+  <dl class="stats">{loc}</dl>
+</div></section>
+
 """
     h += f"""<section><div class="wrap">
   <p class="eyebrow">{t['rt_rates_eyebrow']}</p>
@@ -449,7 +465,7 @@ def host(lang):
     en_months = S["en"]["ho_months"].split(",")
     months = "".join(f'<label><input type="checkbox" name="months" value="{e}"> {m}</label>'
                      for e, m in zip(en_months, t["ho_months"].split(",")))
-    sizes = "".join(f'<option value="up to {n}">{t["ho_upto"].format(n=n)}</option>' for n in (8, 16))
+    sizes = "".join(f'<option value="up to {n}">{t["ho_upto"].format(n=n)}</option>' for n in (8, 16, 25))
     h += f"""<section class="contact"><div class="wrap split">
   <div>
     <p class="eyebrow">{t['ho_eyebrow']}</p>

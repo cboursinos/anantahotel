@@ -190,7 +190,11 @@ legend{padding:0;margin-bottom:.5rem;font-size:.72rem;letter-spacing:.2em;text-t
 .terms h3{font-size:1.3rem;margin-bottom:.6rem}
 .terms ul{list-style:none;padding:0}
 .terms li{padding-left:1rem;position:relative;margin-bottom:.4rem}
-.terms li::before{content:"–";position:absolute;left:0;color:var(--tan)}</style>
+.terms li::before{content:"–";position:absolute;left:0;color:var(--tan)}
+
+/* adjacent sections on the same background: don't stack their padding into one oversized gap */
+section:not(.exp):not(.contact)+section:not(.exp):not(.contact){padding-top:0}
+.exp+.exp{padding-top:0}</style>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});gtag("js",new Date());</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NLP7XT79"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Boutique suites in Nydri, Lefkada", "inLanguage": "en", "url": "https://anantahotel.gr/accommodation/", "about": {"@type": "Hotel", "name": "Ananta Boutique Retreat Hotel", "url": "https://anantahotel.gr/", "numberOfRooms": 7, "address": {"@type": "PostalAddress", "addressLocality": "Nydri", "addressRegion": "Lefkada", "addressCountry": "GR"}}, "isPartOf": {"@type": "WebSite", "url": "https://anantahotel.gr/"}}</script>
@@ -222,27 +226,27 @@ legend{padding:0;margin-bottom:.5rem;font-size:.72rem;letter-spacing:.2em;text-t
   <div class="rooms">
     <article>
       <img src="/img/lounge.webp" srcset="/img/lounge-m.webp 660w, /img/lounge.webp 1320w" sizes="(min-width:700px) 540px, 100vw" width="1320" height="790" alt="Living and kitchen area of the Ananta two-bedroom apartment" loading="lazy" decoding="async">
-      <h3>The Apartment</h3>
+      <h3>Large Two-Bedroom Apartment</h3>
       <p class="eyebrow">Two bedrooms · 4 to 8 guests</p>
       <p>Our largest space: a generous two-bedroom apartment with an open living room and kitchen, made for families and friends travelling together.</p>
     </article>
     <article>
       <img src="/img/s2.webp" srcset="/img/s2-m.webp 600w, /img/s2.webp 1000w" sizes="(min-width:700px) 540px, 100vw" width="1000" height="751" alt="Mountain view suite with glass bathroom" loading="lazy" decoding="async">
-      <h3>Mountain View Suite</h3>
+      <h3>Mountain View Jacuzzi Suite</h3>
       <p class="eyebrow">2 to 4 guests</p>
       <p>A calm suite looking out over the olive-covered hills and mountains.</p>
     </article>
     <article>
       <img src="/img/s5.webp" srcset="/img/s5-m.webp 600w, /img/s5.webp 1000w" sizes="(min-width:700px) 540px, 100vw" width="1000" height="751" alt="Suite opening onto a terrace with pool and sea views" loading="lazy" decoding="async">
-      <h3>Pool &amp; Sea View Suite</h3>
+      <h3>Pool &amp; Sea View Jacuzzi Suite</h3>
       <p class="eyebrow">2 to 4 guests</p>
       <p>Opens to the terrace, with the pool close by and the sea beyond.</p>
     </article>
     <article>
       <img src="/img/s4.webp" srcset="/img/s4-m.webp 600w, /img/s4.webp 1000w" sizes="(min-width:700px) 540px, 100vw" width="1000" height="751" alt="Boutique suite with woven headboard panels" loading="lazy" decoding="async">
       <h3>Boutique Suites</h3>
-      <p class="eyebrow">Four suites · 2 guests each</p>
-      <p>Four intimate suites for two, with oak, linen and a quiet sense of luxury.</p>
+      <p class="eyebrow">Four suites · 2 to 3 guests each</p>
+      <p>Four intimate suites for two or three guests, with oak, linen and a quiet sense of luxury.</p>
     </article>
   </div>
   <p class="note">Architectural visualisations. Final finishes may vary. Ananta is an adults-only hotel, welcoming guests aged 14 and over.</p>

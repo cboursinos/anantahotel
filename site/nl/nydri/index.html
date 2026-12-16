@@ -190,7 +190,11 @@ legend{padding:0;margin-bottom:.5rem;font-size:.72rem;letter-spacing:.2em;text-t
 .terms h3{font-size:1.3rem;margin-bottom:.6rem}
 .terms ul{list-style:none;padding:0}
 .terms li{padding-left:1rem;position:relative;margin-bottom:.4rem}
-.terms li::before{content:"–";position:absolute;left:0;color:var(--tan)}</style>
+.terms li::before{content:"–";position:absolute;left:0;color:var(--tan)}
+
+/* adjacent sections on the same background: don't stack their padding into one oversized gap */
+section:not(.exp):not(.contact)+section:not(.exp):not(.contact){padding-top:0}
+.exp+.exp{padding-top:0}</style>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});gtag("js",new Date());</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NLP7XT79"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Nydri, Lefkada: aan de voet van de heuvel", "inLanguage": "nl", "url": "https://anantahotel.gr/nl/nydri/", "about": {"@type": "Place", "name": "Nydri", "address": {"@type": "PostalAddress", "addressLocality": "Nydri", "addressRegion": "Lefkada", "addressCountry": "GR"}}, "isPartOf": {"@type": "WebSite", "url": "https://anantahotel.gr/"}}</script>

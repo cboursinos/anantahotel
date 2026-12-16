@@ -190,7 +190,11 @@ legend{padding:0;margin-bottom:.5rem;font-size:.72rem;letter-spacing:.2em;text-t
 .terms h3{font-size:1.3rem;margin-bottom:.6rem}
 .terms ul{list-style:none;padding:0}
 .terms li{padding-left:1rem;position:relative;margin-bottom:.4rem}
-.terms li::before{content:"–";position:absolute;left:0;color:var(--tan)}</style>
+.terms li::before{content:"–";position:absolute;left:0;color:var(--tan)}
+
+/* adjacent sections on the same background: don't stack their padding into one oversized gap */
+section:not(.exp):not(.contact)+section:not(.exp):not(.contact){padding-top:0}
+.exp+.exp{padding-top:0}</style>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});gtag("js",new Date());</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NLP7XT79"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Boutique σουίτες στο Νυδρί Λευκάδας", "inLanguage": "el", "url": "https://anantahotel.gr/el/accommodation/", "about": {"@type": "Hotel", "name": "Ananta Boutique Retreat Hotel", "url": "https://anantahotel.gr/el/", "numberOfRooms": 7, "address": {"@type": "PostalAddress", "addressLocality": "Nydri", "addressRegion": "Lefkada", "addressCountry": "GR"}}, "isPartOf": {"@type": "WebSite", "url": "https://anantahotel.gr/"}}</script>
@@ -222,27 +226,27 @@ legend{padding:0;margin-bottom:.5rem;font-size:.72rem;letter-spacing:.2em;text-t
   <div class="rooms">
     <article>
       <img src="/img/lounge.webp" srcset="/img/lounge-m.webp 660w, /img/lounge.webp 1320w" sizes="(min-width:700px) 540px, 100vw" width="1320" height="790" alt="Το σαλόνι και η κουζίνα του διαμερίσματος δύο υπνοδωματίων του Ananta" loading="lazy" decoding="async">
-      <h3>Το Διαμέρισμα</h3>
+      <h3>Μεγάλο διαμέρισμα δύο υπνοδωματίων</h3>
       <p class="eyebrow">Δύο υπνοδωμάτια · 4 έως 8 επισκέπτες</p>
       <p>Ο μεγαλύτερος χώρος μας: ένα ευρύχωρο διαμέρισμα δύο υπνοδωματίων με ανοιχτό σαλόνι και κουζίνα, ιδανικό για οικογένειες και φίλους που ταξιδεύουν μαζί.</p>
     </article>
     <article>
       <img src="/img/s2.webp" srcset="/img/s2-m.webp 600w, /img/s2.webp 1000w" sizes="(min-width:700px) 540px, 100vw" width="1000" height="751" alt="Σουίτα με θέα στο βουνό και γυάλινο μπάνιο" loading="lazy" decoding="async">
-      <h3>Σουίτα με θέα στο βουνό</h3>
+      <h3>Σουίτα με τζακούζι και θέα στο βουνό</h3>
       <p class="eyebrow">2 έως 4 επισκέπτες</p>
       <p>Μια ήρεμη σουίτα με θέα στους ελαιόφυτους λόφους και τα βουνά.</p>
     </article>
     <article>
       <img src="/img/s5.webp" srcset="/img/s5-m.webp 600w, /img/s5.webp 1000w" sizes="(min-width:700px) 540px, 100vw" width="1000" height="751" alt="Σουίτα που ανοίγει σε βεράντα με θέα στην πισίνα και τη θάλασσα" loading="lazy" decoding="async">
-      <h3>Σουίτα με θέα πισίνα &amp; θάλασσα</h3>
+      <h3>Σουίτα με τζακούζι, θέα πισίνα &amp; θάλασσα</h3>
       <p class="eyebrow">2 έως 4 επισκέπτες</p>
       <p>Ανοίγει στη βεράντα, με την πισίνα δίπλα και τη θάλασσα πέρα.</p>
     </article>
     <article>
       <img src="/img/s4.webp" srcset="/img/s4-m.webp 600w, /img/s4.webp 1000w" sizes="(min-width:700px) 540px, 100vw" width="1000" height="751" alt="Boutique σουίτα με πλεκτά πάνελ στο κεφαλάρι" loading="lazy" decoding="async">
       <h3>Boutique σουίτες</h3>
-      <p class="eyebrow">Τέσσερις σουίτες · 2 επισκέπτες η καθεμία</p>
-      <p>Τέσσερις οικείες σουίτες για δύο, με δρυς, λινό και μια διακριτική αίσθηση πολυτέλειας.</p>
+      <p class="eyebrow">Τέσσερις σουίτες · 2 έως 3 επισκέπτες η καθεμία</p>
+      <p>Τέσσερις οικείες σουίτες για δύο ή τρεις επισκέπτες, με δρυς, λινό και μια διακριτική αίσθηση πολυτέλειας.</p>
     </article>
   </div>
   <p class="note">Αρχιτεκτονικές απεικονίσεις. Οι τελικές επενδύσεις ενδέχεται να διαφέρουν. Το Ananta είναι ξενοδοχείο μόνο για ενήλικες και υποδέχεται επισκέπτες άνω των 14 ετών.</p>
