@@ -276,6 +276,41 @@ def nydri(lang):
     return h
 
 
+# Seasons shared by both rate tables: (start day, start month, end day, end month, peak). 5 nights = 5 x rate; 7 nights = 5 x rate + nights 6 & 7 at 20% off.
+SEASONS = ((1, 4, 30, 4, 0), (1, 5, 29, 5, 0), (29, 5, 26, 6, 0), (26, 6, 24, 7, 0), (24, 7, 21, 8, 1), (21, 8, 18, 9, 0), (18, 9, 31, 10, 0))
+WHOLE_RATES = (2400, 2650, 3350, 4000, 4700, 3800, 2650)
+PARTIAL_RATES = (1900, 2100, 2700, 3200, 3750, 3050, 2100)
+
+
+def rates_table(t, lang, h, sub, rates, note):
+    months = S[lang]["ho_months"].split(",")
+    if lang == "el":  # dates need the genitive, the form uses the nominative
+        months = "Ιανουαρίου,Φεβρουαρίου,Μαρτίου,Απριλίου,Μαΐου,Ιουνίου,Ιουλίου,Αυγούστου,Σεπτεμβρίου,Οκτωβρίου,Νοεμβρίου,Δεκεμβρίου".split(",")
+    elif lang not in ("en", "de"):
+        months = [m.lower() for m in months]
+    eur = lambda n: "€" + f"{round(n):,}".replace(",", "," if lang == "en" else ".")
+    cols = t["rt_cols"].split("|")
+    head_ = "".join(f'<th scope="col">{c}</th>' for c in cols)
+    rows = ""
+    for (d1, m1, d2, m2, peak), r in zip(SEASONS, rates):
+        badge = f' <span class="peak">{t["rt_peak"]}</span>' if peak else ""
+        rows += f"<tr><th scope=\"row\">{d1} {months[m1 - 1]} – {d2} {months[m2 - 1]}{badge}</th><td>{eur(r)}</td><td>{eur(r * 5)}</td><td>{eur(r * 6.6)}</td></tr>\n"
+    return f'''  <div class="rates">
+    <h3>{h}</h3><p class="sub">{sub}</p>
+    <table><thead><tr>{head_}</tr></thead>
+<tbody>
+{rows}</tbody></table>
+    <p class="note">{note}</p>
+  </div>
+'''
+
+
+def terms(t):
+    return "".join(
+        f"    <div><h3>{t[k + '_h']}</h3><ul>{''.join(f'<li>{x}</li>' for x in t[k].split('|'))}</ul></div>\n"
+        for k in ("rt_inc", "rt_not", "rt_book", "rt_good"))
+
+
 def retreat(lang):
     t = S[lang]
     ld = {"@context": "https://schema.org", "@type": "WebPage", "name": t["rt_h1"], "inLanguage": lang,
@@ -311,6 +346,7 @@ def retreat(lang):
     <p class="eyebrow">{t['rt_where_eyebrow']}</p>
     <h2>{t['rt_where_h2']}</h2>
     <p>{t['rt_where_a']} <a href="{url(lang, 'nydri')}">{t['rt_where_link']}</a>{t['rt_where_b']}</p>
+    <p>{t['rt_where_c']}</p>
     <p>{t['rt_adults']}</p>
     <p>{t['rt_groups']}</p>
     <a class="btn" href="{url(lang, 'host')}">{t['nav_host']}</a>
@@ -323,6 +359,7 @@ def retreat(lang):
             ("s1", 1400, 791, 700, t["acc_g1_alt"]), ("lounge", 1320, 790, 660, t["su1_alt"]),
             ("s2", 1000, 751, 600, t["su2_alt"]), ("s3", 1000, 752, 600, t["acc_g3_alt"]),
             ("s5", 1000, 751, 600, t["su3_alt"]), ("s4", 1000, 751, 600, t["su4_alt"])))
+    stats = "".join(f"<div><dt>{n}</dt><dd>{l}</dd></div>" for n, l in zip((25, 7, 1, 6), t["rt_cap"].split("|")))
     th = "".join(f"    <article><h3>{t[f'rt_th{i}_h']}</h3><p>{t[f'rt_th{i}_p']}</p></article>\n" for i in range(1, 7))
     h += f"""<section class="exp"><div class="wrap">
   <p class="eyebrow">{t['rt_th_eyebrow']}</p>
@@ -335,9 +372,17 @@ def retreat(lang):
 <section class="exp"><div class="wrap">
   <p class="eyebrow">{t['su_eyebrow']}</p>
   <h2>{t['su_h2']}</h2>
+  <dl class="stats">{stats}</dl>
   <div class="gallery">
 {rooms_g}  </div>
   <p class="more"><a href="{url(lang, 'accommodation')}">{t['acc_more']}</a></p>
+</div></section>
+"""
+    h += f"""<section><div class="wrap">
+  <p class="eyebrow">{t['rt_rates_eyebrow']}</p>
+  <h2>{t['rt_rates_h2']}</h2>
+{rates_table(t, lang, t['rt_whole_h'], t['rt_whole_s'], WHOLE_RATES, t['rt_whole_n'])}{rates_table(t, lang, t['rt_part_h'], t['rt_part_s'], PARTIAL_RATES, t['rt_part_n'])}  <div class="terms">
+{terms(t)}  </div>
 </div></section>
 """
     h += cta(lang, t["rt_cta_h2"], t["rt_cta_p"]) + foot(lang) + "</body>\n</html>\n"
